@@ -6,8 +6,6 @@ import { useEffect, useState } from "react";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
 import "./TopBanner.css";
-import { FaFilter } from "react-icons/fa";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import useWebsite from "../../../../Hooks/useWebsite";
 
 const TopBanner = () => {
@@ -83,11 +81,6 @@ const TopBanner = () => {
       },
     ]
   );
-
-  const toggleDropdown = (category) => {
-    setActiveCategory(category); // Set the active category when toggling the dropdown
-    setShowDropdown((prevShowDropdown) => !prevShowDropdown);
-  };
 
   const handleMouseEnterToCategory = (category) => {
     if (!showDropdown || activeCategory !== category) {
@@ -369,43 +362,6 @@ const TopBanner = () => {
                 </li>
               ))}
             </ul>
-
-            {/* Category part for mobile */}
-            {/* <div className="flex-shrink-0 relative block md:hidden mb-5">
-              <button
-                onClick={toggleDropdown}
-                className="relative h-auto inline-flex items-center justify-center rounded-full transition-colors text-sm sm:text-base font-medium pl-4 py-2.5 sm:pl-6 disabled:bg-opacity-90 bg-slate-900 dark:bg-slate-800 dark:text-slate-50 hover:bg-slate-800 text-slate-50 shadow-xl w-full !pr-16 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0"
-              >
-                <FaFilter className="w-6 h-6" />
-                <span className="block truncate ml-2.5">Show All Category</span>
-                <span className="absolute top-1/2 -translate-y-1/2 right-5">
-                  {showDropdown ? <FiChevronUp className="w-6 h-6" /> : <FiChevronDown className="w-6 h-6" />}
-                </span>
-              </button>
-
-              <div>
-                {showDropdown && (
-                  <div className="absolute w-1/2 z-10 mt-2 bg-white border border-slate-200 dark:border-slate-700 rounded-md dark:bg-[#0F1824] h-[275px] shadow overflow-hidden overflow-y-auto">
-                    <ul className="py-1 px-3">
-                      {categoryOptions.map((option) => (
-                        <li
-                          key={option?.category}
-                          className="my-1.5 lg:mb-2 md:mb-1.5 lg:py-2 md:py-1.5 lg:ps-3 md:ps-3 transition-transform transform duration-300 hover:translate-x-2 group"
-                          onClick={() => handleCategoryClick(option?.category)}
-                          onMouseEnter={() => handleMouseEnterToCategory(option?.category)}
-                        >
-                          <span
-                            className={`text-slate-900 dark:text-slate-50 group-hover:text-[#0099ff] hover:cursor-pointer flex justify-between items-center`}
-                          >
-                            {option?.label} <IoIosArrowForward className="me-1"></IoIosArrowForward>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div> */}
           </div>
 
           {/* Show here Sub-Category for desktop */}
@@ -421,7 +377,7 @@ const TopBanner = () => {
                         className="border-b dark:border-b-gray-700 py-1 md:py-2 px-3 hover:bg-gray-100 dark:hover:bg-[#132337] dark:hover:text-blue-500"
                       >
                         <Link
-                          to={`/category/${subCategory.toLowerCase()}`}
+                          to={`/category/sub-category/${subCategory}`}
                           state={{ category: activeCategory?.toLowerCase(), subCategory: subCategory.toLowerCase() }}
                           className="block"
                         >
@@ -486,15 +442,6 @@ const TopBanner = () => {
             </>
           </div>
         </div>
-
-        {/* Right side image part */}
-        {/* <div className="hidden lg:block md:col-span-12 lg:col-span-2">
-          <div className="">
-            <img src={right_image_1} alt="right_image_1" className="mb-5 lg:h-[119px] w-full" />
-            <img src={right_image_2} alt="right_image_2" className="mb-5 lg:h-[119px] w-full" />
-            <img src={right_image_3} alt="right_image_3" className="mb-5 lg:h-[119px] w-full" />
-          </div>
-        </div> */}
       </div>
     </div>
   );

@@ -8,6 +8,8 @@ const ProductByCategory = () => {
   const { category } = useParams();
   const [favorites, setFavorites] = useState([]);
 
+  console.log(category);
+
   const {
     isPending,
     data: products,

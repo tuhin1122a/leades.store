@@ -9,11 +9,13 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../../Providers/AuthProvider/AuthProvider";
 import Swal from "sweetalert2";
 import useTheme from "../../../Hooks/useTheme";
+import { IoIosArrowForward } from "react-icons/io";
 
 const NavBar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
+  const [activeTab, setActiveTab] = useState("Menu");
   const location = useLocation();
   const [products, setProducts] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -147,12 +149,27 @@ const NavBar = () => {
     },
   ];
 
+  const categoryOptions = [
+    { category: "Women Items", label: "Women Items" },
+    { category: "Men Items", label: "Men Items" },
+    { category: "Health and Beauty", label: "Health and Beauty" },
+    { category: "Baby and Kids", label: "Baby and Kids" },
+    { category: "Gadget Items", label: "Gadget Items" },
+    { category: "Kitchen Items", label: "Kitchen Items" },
+    { category: "Bag Items", label: "Bag Items" },
+    { category: "Home and Living", label: "Home and Living" },
+    { category: "100 TK Items", label: "100 TK Items" },
+    { category: "Cosmetics and Accessories", label: "Cosmetics and Accessories" },
+    { category: "Electronics and Appliances", label: "Electronics and Appliances" },
+    { category: "Fashion and Accessories", label: "Fashion and Accessories" },
+  ];
+
   const [theme, toggleTheme] = useTheme();
 
   return (
     <div className={`sticky top-0 w-full z-[1000]`}>
       <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50">
-        <div className="lg:w-[1200px] mx-auto">
+        <div className="w-full lg:w-[1200px] mx-auto">
           <div className="relative z-10">
             <div className="container mx-auto">
               <div className={`grid grid-cols-12 ${isAtTop && isSearchOpen ? "h-28" : "h-20"} md:h-28  lg:h-20`}>
@@ -162,20 +179,6 @@ const NavBar = () => {
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden" onClick={toggleDropdown}>
                       {isDropdownOpen ? <MdOutlineClose className="w-6 h-6" /> : <MdMenu className="w-6 h-6" />}
                     </div>
-                    {isDropdownOpen && (
-                      <ul
-                        tabIndex={0}
-                        className="menu menu-sm dropdown-content bg-[#0DA487] dark:bg-[#132337] mt-3 z-[1] p-2 shadow rounded-md w-52"
-                      >
-                        <li>
-                          {navItems.map((item, index) => (
-                            <Link key={index} to={item.to}>
-                              {item?.label}
-                            </Link>
-                          ))}
-                        </li>
-                      </ul>
-                    )}
                   </div>
                 </div>
 
@@ -362,6 +365,69 @@ const NavBar = () => {
           </div>
         </div>
       </div>
+
+      {isDropdownOpen && (
+        <div className="fixed left-0 top-0 w-[80vw] h-screen bg-gray-100 dark:bg-[#132337] z-[1001] shadow-lg overflow-y-auto transition-all duration-300 ease-in-out">
+          {/* Header buttons */}
+          <div className="flex justify-between items-center px-4 py-3 border-b border-gray-300 dark:border-gray-700">
+            <button
+              onClick={() => setActiveTab("Menu")}
+              className={`w-1/2 px-3.5 py-2 rounded-md font-semibold transition duration-200 ${
+                activeTab === "Menu"
+                  ? "bg-primary dark:bg-dark text-black dark:text-white"
+                  : "text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700"
+              }`}
+            >
+              Menu
+            </button>
+            <button
+              onClick={() => setActiveTab("Categories")}
+              className={`w-1/2 px-3.5 py-2 rounded-md font-semibold transition duration-200 ${
+                activeTab === "Categories"
+                  ? "bg-primary dark:bg-dark text-black dark:text-white"
+                  : "text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700"
+              }`}
+            >
+              Categories
+            </button>
+          </div>
+
+          {/* Categories */}
+          {activeTab === "Categories" && (
+            <ul className="p-4 space-y-2">
+              {categoryOptions.map((option) => (
+                <li
+                  key={option?.category}
+                  onClick={toggleDropdown}
+                  className=" py-2 px-4 rounded-md cursor-pointer text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                >
+                  <Link to={`/category/product-category/${option?.category}`} className="flex justify-between items-center">
+                    {option?.category}
+                    <IoIosArrowForward className="text-base" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Menu */}
+          {activeTab === "Menu" && (
+            <ul className="p-4 space-y-2">
+              {navItems.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    to={item.to}
+                    onClick={toggleDropdown}
+                    className="block py-2 px-4 rounded-md text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                  >
+                    {item?.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </div>
   );
 };

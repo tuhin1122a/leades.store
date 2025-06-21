@@ -26,6 +26,7 @@ const Register = () => {
         email: data.email,
         password: data.password,
         role: "customer",
+        createdAt: new Date(),
       };
 
       // Create user with email and password

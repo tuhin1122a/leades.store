@@ -168,16 +168,16 @@ const router = createBrowserRouter([
   },
 
   {
-    path: "/category/:subCategory",
+    path: "category",
     element: <CategoryLayout></CategoryLayout>,
     errorElement: <PageNotFound></PageNotFound>,
     children: [
       {
-        path: "",
+        path: "sub-category/:subCategory",
         element: <ProductBySubCategory></ProductBySubCategory>,
       },
       {
-        path: "category/:category",
+        path: "product-category/:category",
         element: <ProductByCategory></ProductByCategory>,
       },
     ],
