@@ -55,7 +55,7 @@ const UpdateWebsite = () => {
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-12 gap-5 py-5">
         {/* Email Address */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
             Write Email Address
           </label>
 
@@ -64,7 +64,7 @@ const UpdateWebsite = () => {
             {...register("emailAddress", { required: true })}
             placeholder="aminulislamemon2002@gmail.com"
             defaultValue={websiteData?.emailAddress}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">
@@ -74,7 +74,7 @@ const UpdateWebsite = () => {
 
         {/* WhatsApp Number */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
             Enter WhatsApp Number
           </label>
 
@@ -83,7 +83,7 @@ const UpdateWebsite = () => {
             {...register("whatsappNumber", { required: true })}
             placeholder="8801719006757"
             defaultValue={websiteData?.whatsappNumber}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">
@@ -93,7 +93,7 @@ const UpdateWebsite = () => {
 
         {/* Contact Number */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
             Enter Contact Number
           </label>
 
@@ -102,7 +102,7 @@ const UpdateWebsite = () => {
             {...register("contactNumber", { required: true })}
             placeholder="8801719006757"
             defaultValue={websiteData?.contactNumber}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">
@@ -112,14 +112,14 @@ const UpdateWebsite = () => {
 
         {/* Address */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">Enter Address</label>
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">Enter Address</label>
 
           <input
             type="text"
             {...register("address", { required: true })}
             placeholder="West Raja Bazar Road, Shukrabad, Dhaka-1215, Bangladesh"
             defaultValue={websiteData?.address}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">
@@ -129,14 +129,16 @@ const UpdateWebsite = () => {
 
         {/* Location */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">Enter Location</label>
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Enter Location
+          </label>
 
           <input
             type="url"
             {...register("location", { required: false })}
             placeholder="https://maps.app.goo.gl/9NChHqB92VABX934A"
             defaultValue={websiteData?.location}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">
@@ -146,14 +148,14 @@ const UpdateWebsite = () => {
 
         {/* Marquee */}
         <div className="relative col-span-12 lg:col-span-6">
-          <label className="block mb-2.5 text-base font-primary font-medium text-light dark:text-dark">Write Marquee</label>
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">Write Marquee</label>
 
           <input
             type="text"
             {...register("marquee", { required: false })}
             placeholder="We provide hight quality and distinctive design to suit all"
             defaultValue={websiteData?.marquee}
-            className="w-full p-3.5 rounded-md bg-light dark:bg-dark text-light dark:text-dark border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
           <p className="text-primary font-primary text-base font-medium mt-2">

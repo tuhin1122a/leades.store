@@ -8,6 +8,7 @@ import "keen-slider/keen-slider.min.css";
 import "./TopBanner.css";
 import { FaFilter } from "react-icons/fa";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import useWebsite from "../../../../Hooks/useWebsite";
 
 const TopBanner = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -16,6 +17,7 @@ const TopBanner = () => {
   const [activeCategory, setActiveCategory] = useState(null);
   const [sliders, setSliders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { websiteData, isWebsiteDataLoading } = useWebsite();
 
   useEffect(() => {
     if (sliders) {
@@ -329,7 +331,7 @@ const TopBanner = () => {
     ],
   };
 
-  if (loading) {
+  if (loading || isWebsiteDataLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
         <div className="loader"></div>
@@ -343,11 +345,7 @@ const TopBanner = () => {
 
       <div className="text-slate-800 dark:text-slate-50 py-2 px-4 rounded-md">
         <marquee direction="left" behavior="scroll" scrollamount="5">
-          <p className="mb-0 text-lg font-semibold">
-            বাংলাদেশের অন্যতম বৃহত্তম শপিং প্লাটফর্ম LADIESS BAG এ আপনাকে স্বাগতম!!! কেনাকাটায় থাকছে বিশেষ মূল্যছাড়!!!
-            সারাদেশের সকল জেলা,উপজেলা এবং ইউনিয়ন পর্যায়ে থাকছে হোম ডেলিভারি সুবিধা। প্রয়োজনীয় প্রোডাক্ট পেতে আমাদের সাথেই
-            থাকুন। হেল্পলাইন ☎ +880 1990-248187
-          </p>
+          <p className="mb-0 text-lg font-semibold">{websiteData?.marquee}</p>
         </marquee>
       </div>
 

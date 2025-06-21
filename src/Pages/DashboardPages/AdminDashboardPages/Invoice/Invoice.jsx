@@ -1,13 +1,22 @@
 import { useLocation } from "react-router-dom";
-import logo from "../../../../assets/Logo/Logo Without Bg.png";
 import ReactToPrint from "react-to-print";
 import React from "react";
 import { MdLocalPrintshop } from "react-icons/md";
+import useWebsite from "../../../../Hooks/useWebsite";
 
 const Invoice = () => {
   const { state } = useLocation();
   const data = state?.data;
   const componentRef = React.useRef();
+  const { websiteData, isWebsiteDataLoading } = useWebsite();
+
+  if (isWebsiteDataLoading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <span className="loading loading-bars loading-md"></span>
+      </div>
+    );
+  }
 
   return (
     <div className="">
@@ -15,7 +24,7 @@ const Invoice = () => {
         {/* Header */}
         <div className="flex justify-between items-center">
           <div>
-            <img id="logo" src={logo} title="KrayKori" alt="KrayKori" className="h-12 w-auto" />
+            <h1 className="font-primary text-2xl font-bold">LADIESS BAG</h1>
           </div>
           <div>
             <h4 className="font-semibold text-3xl mb-0 text-[#0DA487]">Invoice</h4>
@@ -51,10 +60,9 @@ const Invoice = () => {
           <div className="flex justify-end items-center">
             <div>
               <h3 className="font-semibold text-lg text-end">Pay To:</h3>
-              <p className="text-sm text-end">KrayKori</p>
-              <p className="text-sm text-end">Shewrapara, Mirpur</p>
-              <p className="text-sm text-end">Dhaka, Bangladesh</p>
-              <p className="text-sm text-end">+880 1990-248187</p>
+              <p className="text-sm text-end">LADIESS BAG</p>
+              <p className="text-sm text-end">{websiteData?.address}</p>
+              <p className="text-sm text-end">{websiteData?.contactNumber}</p>
             </div>
           </div>
         </div>

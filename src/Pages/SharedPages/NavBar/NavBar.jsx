@@ -5,8 +5,6 @@ import { LuUser2, LuSearch } from "react-icons/lu";
 import { CiLight } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
 import { useQuery } from "@tanstack/react-query";
-
-import logo from "../../../assets/Logo/Logo Without Bg.png";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../../Providers/AuthProvider/AuthProvider";
 import Swal from "sweetalert2";
@@ -181,17 +179,12 @@ const NavBar = () => {
                   </div>
                 </div>
 
-                {/* Logo part */}
+                {/* Name part */}
                 <div className="col-span-8 lg:col-span-3 order-2 lg:order-1 flex justify-center lg:justify-start items-center">
                   <Link
                     to="/"
-                    className="flex justify-start items-center gap-2 text-xl lg:text-3xl font-bold text-slate-800"
+                    className="flex justify-start items-center gap-2 text-2xl lg:text-3xl font-bold text-slate-800"
                   >
-                    <img
-                      src={logo}
-                      className="h-10 lg:h-16 w-10 lg:w-16 rounded-full object-cover"
-                      alt="Logo of LADIESS BAG"
-                    />
                     <span className="text-slate-50 font-primary">LADIESS BAG</span>
                   </Link>
                 </div>

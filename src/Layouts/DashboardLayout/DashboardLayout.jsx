@@ -12,7 +12,6 @@ import { IoCloudDone } from "react-icons/io5";
 import { CiLight } from "react-icons/ci";
 import { TfiLayoutSlider } from "react-icons/tfi";
 import { TbTruckReturn } from "react-icons/tb";
-import logo from "../../assets/Logo/Logo Without Bg.png";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
 
 const DashboardLayout = () => {
@@ -69,7 +68,7 @@ const DashboardLayout = () => {
 
               <div className="w-full hidden lg:flex justify-center items-center lg:mt-2">
                 <Link to="/dashboard" className="text-center block">
-                  <img src={logo} alt="premium_e_shop_logo" className="w-full h-20" />
+                  <h1 className="font-primary text-2xl font-bold">LADIESS BAG</h1>
                 </Link>
               </div>
 
