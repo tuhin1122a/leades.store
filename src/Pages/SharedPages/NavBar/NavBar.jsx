@@ -176,7 +176,7 @@ const NavBar = () => {
 
   return (
     <div className={`sticky top-0 w-full z-[1000]`}>
-      <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50">
+      <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50 py-2">
         <div className="w-full lg:w-[1200px] mx-auto">
           <div className="relative z-10">
             <div className="container mx-auto">
@@ -212,7 +212,7 @@ const NavBar = () => {
                         <input
                           type="text"
                           placeholder="Search..."
-                          className="w-full p-2 mt-3 border border-gray-300 rounded-md text-slate-800"
+                          className="w-full p-2 mt-3 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#0F1824] rounded-md text-slate-800 dark:text-slate-50 font-primary text-base focus:outline-none"
                           value={searchQuery}
                           onChange={handleSearch}
                         />

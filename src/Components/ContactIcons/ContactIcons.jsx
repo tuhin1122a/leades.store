@@ -4,41 +4,52 @@ import { IoMdCall } from "react-icons/io";
 import { IoLogoWhatsapp } from "react-icons/io";
 import { IoIosArrowDown } from "react-icons/io";
 import { RiMessage2Line } from "react-icons/ri";
+import useWebsite from "../../Hooks/useWebsite";
 
 const ContactIcons = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentIcon, setCurrentIcon] = useState(
-    <RiMessage2Line className="text-white text-xl md:text-2xl lg:text-3xl"></RiMessage2Line>
-  );
+  const { websiteData, isWebsiteDataLoading } = useWebsite();
+
+  const [currentIcon, setCurrentIcon] = useState(<RiMessage2Line className="text-white text-3xl"></RiMessage2Line>);
 
   const toggleIcons = () => {
     setIsOpen(!isOpen);
     if (isOpen) {
-      setCurrentIcon(<RiMessage2Line className="text-white text-xl md:text-2xl lg:text-3xl"></RiMessage2Line>);
+      setCurrentIcon(<RiMessage2Line className="text-white text-3xl"></RiMessage2Line>);
     }
   };
 
   const handleMouseEnter = () => {
     setIsOpen(true);
-    setCurrentIcon(<IoIosArrowDown className="text-white text-xl md:text-2xl lg:text-3xl"></IoIosArrowDown>);
+    setCurrentIcon(<IoIosArrowDown className="text-white text-3xl"></IoIosArrowDown>);
   };
 
   const handleMouseLeave = () => {
     setIsOpen(false);
-    setCurrentIcon(<RiMessage2Line className="text-white text-xl md:text-2xl lg:text-3xl"></RiMessage2Line>);
+    setCurrentIcon(<RiMessage2Line className="text-white text-3xl"></RiMessage2Line>);
   };
 
   const openFacebookMessenger = () => {
-    window.open("https://www.facebook.com/profile.php?id=61561619792426", "_blank");
+    window.open(`${websiteData?.messenger}`, "_blank");
   };
 
   const openWhatsApp = () => {
-    window.open("https://wa.me/8801608029307", "_blank");
+    window.open(`https://wa.me/${websiteData?.whatsappNumber}`, "_blank");
   };
 
   const makeCall = () => {
-    window.open("tel:+8801608029307");
+    window.open(`tel:${websiteData?.contactNumber}`);
   };
+
+  console.log(websiteData);
+
+  if (isWebsiteDataLoading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <span className="loading loading-bars loading-md"></span>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -46,31 +57,31 @@ const ContactIcons = () => {
       onMouseLeave={handleMouseLeave}
     >
       <div
-        className="bg-green-500 rounded-full p-1 md:p-2 lg:p-3 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
+        className="bg-green-500 rounded-full p-2.5 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
         style={{ display: isOpen ? "block" : "none" }}
         onClick={openWhatsApp}
       >
-        <IoLogoWhatsapp className="text-white text-xl md:text-2xl lg:text-3xl"></IoLogoWhatsapp>
+        <IoLogoWhatsapp className="text-white text-3xl"></IoLogoWhatsapp>
       </div>
 
       <div
-        className="bg-yellow-500 rounded-full p-1 md:p-2 lg:p-3 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
+        className="bg-yellow-500 rounded-full p-2.5 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
         style={{ display: isOpen ? "block" : "none" }}
         onClick={makeCall}
       >
-        <IoMdCall className="text-white text-xl md:text-2xl lg:text-3xl"></IoMdCall>
+        <IoMdCall className="text-white text-3xl"></IoMdCall>
       </div>
 
       <div
-        className="bg-blue-500 rounded-full p-1 md:p-2 lg:p-3 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
+        className="bg-blue-500 rounded-full p-2.5 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
         style={{ display: isOpen ? "block" : "none" }}
         onClick={openFacebookMessenger}
       >
-        <FaFacebookMessenger className="text-white text-xl md:text-2xl lg:text-3xl"></FaFacebookMessenger>
+        <FaFacebookMessenger className="text-white text-3xl"></FaFacebookMessenger>
       </div>
 
       <div
-        className="bg-red-500 rounded-full p-1 md:p-2 lg:p-3 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
+        className="bg-red-500 rounded-full p-2.5 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
         onClick={toggleIcons}
         onMouseEnter={handleMouseEnter}
       >

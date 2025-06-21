@@ -110,6 +110,25 @@ const UpdateWebsite = () => {
           </p>
         </div>
 
+        {/* Messenger / Page Link */}
+        <div className="relative col-span-12 lg:col-span-6">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Enter Messenger / Page Link
+          </label>
+
+          <input
+            type="text"
+            {...register("messenger", { required: true })}
+            placeholder="https://www.facebook.com/messages/t/100053382669548/"
+            defaultValue={websiteData?.messenger}
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+          />
+
+          <p className="text-primary font-primary text-base font-medium mt-2">
+            {errors?.messenger && <span>Please Enter Messenger / Page Link</span>}
+          </p>
+        </div>
+
         {/* Address */}
         <div className="relative col-span-12 lg:col-span-6">
           <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">Enter Address</label>
@@ -117,7 +136,7 @@ const UpdateWebsite = () => {
           <input
             type="text"
             {...register("address", { required: true })}
-            placeholder="West Raja Bazar Road, Shukrabad, Dhaka-1215, Bangladesh"
+            placeholder="Shukrabad, Dhaka-1215, Bangladesh"
             defaultValue={websiteData?.address}
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
