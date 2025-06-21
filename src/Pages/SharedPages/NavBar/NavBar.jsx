@@ -10,6 +10,11 @@ import { AuthContext } from "../../../Providers/AuthProvider/AuthProvider";
 import Swal from "sweetalert2";
 import useTheme from "../../../Hooks/useTheme";
 import { IoIosArrowForward } from "react-icons/io";
+import { AiFillHome } from "react-icons/ai";
+import { FaStore } from "react-icons/fa";
+import { IoMdInformationCircle } from "react-icons/io";
+import { MdContactMail } from "react-icons/md";
+import { RxCross2 } from "react-icons/rx";
 
 const NavBar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -134,18 +139,22 @@ const NavBar = () => {
     {
       label: "Home",
       to: "/",
+      Icon: <AiFillHome />,
     },
     {
       label: "Shops",
       to: "/shop",
+      Icon: <FaStore />,
     },
     {
       label: "About us",
       to: "/about-us",
+      Icon: <IoMdInformationCircle />,
     },
     {
       label: "Contact us",
       to: "/contact-us",
+      Icon: <MdContactMail />,
     },
   ];
 
@@ -186,9 +195,9 @@ const NavBar = () => {
                 <div className="col-span-8 lg:col-span-3 order-2 lg:order-1 flex justify-center lg:justify-start items-center">
                   <Link
                     to="/"
-                    className="flex justify-start items-center gap-2 text-2xl lg:text-3xl font-bold text-slate-800"
+                    className="flex justify-start items-center gap-2 text-2xl lg:text-3xl font-bold text-slate-50 font-primary"
                   >
-                    <span className="text-slate-50 font-primary">LADIESS BAG</span>
+                    LADIESS BAG
                   </Link>
                 </div>
 
@@ -367,12 +376,28 @@ const NavBar = () => {
       </div>
 
       {isDropdownOpen && (
-        <div className="fixed left-0 top-0 w-[80vw] h-screen bg-gray-100 dark:bg-[#132337] z-[1001] shadow-lg overflow-y-auto transition-all duration-300 ease-in-out">
+        <div className="fixed left-0 top-0 w-[70vw] h-screen bg-gray-100 dark:bg-[#132337] z-[1001] shadow-lg overflow-y-auto transition-all duration-300 ease-in-out">
+          <div className="flex justify-between items-center px-2.5 pt-5 pb-2.5">
+            <Link
+              to="/"
+              className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-primary"
+            >
+              LADIESS BAG
+            </Link>
+
+            <button
+              onClick={toggleDropdown}
+              className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 transition"
+              aria-label="Close Menu"
+            >
+              <RxCross2 className="text-2xl text-gray-800 dark:text-gray-100" />
+            </button>
+          </div>
           {/* Header buttons */}
-          <div className="flex justify-between items-center px-4 py-3 border-b border-gray-300 dark:border-gray-700">
+          <div className="flex justify-between items-center mt-2.5 border-b border-gray-300 dark:border-gray-700">
             <button
               onClick={() => setActiveTab("Menu")}
-              className={`w-1/2 px-3.5 py-2 rounded-md font-semibold transition duration-200 ${
+              className={`w-1/2 py-2.5 rounded-md font-semibold transition duration-200 ${
                 activeTab === "Menu"
                   ? "bg-primary dark:bg-dark text-black dark:text-white"
                   : "text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700"
@@ -382,7 +407,7 @@ const NavBar = () => {
             </button>
             <button
               onClick={() => setActiveTab("Categories")}
-              className={`w-1/2 px-3.5 py-2 rounded-md font-semibold transition duration-200 ${
+              className={`w-1/2 py-2.5 rounded-md font-semibold transition duration-200 ${
                 activeTab === "Categories"
                   ? "bg-primary dark:bg-dark text-black dark:text-white"
                   : "text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700"
@@ -399,7 +424,7 @@ const NavBar = () => {
                 <li
                   key={option?.category}
                   onClick={toggleDropdown}
-                  className=" py-2 px-4 rounded-md cursor-pointer text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                  className="py-2 rounded-md cursor-pointer text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
                 >
                   <Link to={`/category/product-category/${option?.category}`} className="flex justify-between items-center">
                     {option?.category}
@@ -418,8 +443,9 @@ const NavBar = () => {
                   <Link
                     to={item.to}
                     onClick={toggleDropdown}
-                    className="block py-2 px-4 rounded-md text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                    className="py-2 rounded-md text-base text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition flex items-center gap-2"
                   >
+                    {item.Icon}
                     {item?.label}
                   </Link>
                 </li>
