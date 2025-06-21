@@ -11,9 +11,8 @@ import Swal from "sweetalert2";
 import useTheme from "../../../Hooks/useTheme";
 import { IoIosArrowForward } from "react-icons/io";
 import { AiFillHome } from "react-icons/ai";
-import { FaStore } from "react-icons/fa";
+import { FaStore, FaTags } from "react-icons/fa";
 import { IoMdInformationCircle } from "react-icons/io";
-import { MdContactMail } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
 
 const NavBar = () => {
@@ -147,14 +146,14 @@ const NavBar = () => {
       Icon: <FaStore />,
     },
     {
+      label: "Offers",
+      to: "/category/offer-category",
+      Icon: <FaTags />,
+    },
+    {
       label: "About us",
       to: "/about-us",
       Icon: <IoMdInformationCircle />,
-    },
-    {
-      label: "Contact us",
-      to: "/contact-us",
-      Icon: <MdContactMail />,
     },
   ];
 

@@ -408,9 +408,11 @@ const AddProduct = () => {
               className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Product Type</option>
-              <option value="New Arrivals">New Arrivals</option>
-              <option value="Most Popular">Most Popular</option>
-              <option value="Best Selling">Best Selling</option>
+              {["New Arrivals", "Most Popular", "Offer"].map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
             </select>
           </div>
         </div>

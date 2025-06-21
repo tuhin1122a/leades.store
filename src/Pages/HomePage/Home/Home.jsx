@@ -1,4 +1,3 @@
-import BestSellingProducts from "../HomePageSections/BestSellingProducts/BestSellingProducts";
 import TopBanner from "../HomePageSections/TopBanner/TopBanner";
 import MostPopularItem from "../HomePageSections/MostPopularItem/MostPopularItem";
 import NewArrivals from "../HomePageSections/NewArrivals/NewArrivals";
@@ -13,7 +12,6 @@ const Home = () => {
         <NewArrivals></NewArrivals>
         <PopularCategory></PopularCategory>
         <MostPopularItem></MostPopularItem>
-        <BestSellingProducts></BestSellingProducts>
         <HundredTakaItems></HundredTakaItems>
       </div>
     </div>

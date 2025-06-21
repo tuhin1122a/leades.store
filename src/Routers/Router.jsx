@@ -37,6 +37,7 @@ import ProductBySubCategory from "../Pages/CategoryPages/ProductBySubCategory/Pr
 import ProductByCategory from "../Pages/CategoryPages/ProductByCategory/ProductByCategory";
 import OrderSuccess from "../Pages/HomePage/HomePageCard/OrderSuccess/OrderSuccess";
 import UpdateWebsite from "../Pages/DashboardPages/AdminDashboardPages/UpdateWebsite/UpdateWebsite";
+import OffersProducts from "../Pages/CategoryPages/OffersProducts/OffersProducts";
 
 const router = createBrowserRouter([
   {
@@ -179,6 +180,10 @@ const router = createBrowserRouter([
       {
         path: "product-category/:category",
         element: <ProductByCategory></ProductByCategory>,
+      },
+      {
+        path: "offer-category",
+        element: <OffersProducts></OffersProducts>,
       },
     ],
   },

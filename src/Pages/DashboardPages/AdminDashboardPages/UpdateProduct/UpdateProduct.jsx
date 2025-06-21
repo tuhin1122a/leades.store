@@ -404,7 +404,7 @@ const UpdateProduct = () => {
               className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Product Type</option>
-              {["New Arrivals", "Most Popular", "Best Selling"].map((type) => (
+              {["New Arrivals", "Most Popular", "Offer"].map((type) => (
                 <option key={type} value={type}>
                   {type}
                 </option>
