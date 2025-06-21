@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
 const MostPopularItem = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All Items");
+  const [selectedCategory, setSelectedCategory] = useState("ALL COLLECTIONS");
   const [favorites, setFavorites] = useState([]);
   const [visibleCount, setVisibleCount] = useState(10);
 
@@ -17,7 +17,7 @@ const MostPopularItem = () => {
     queryKey: ["mostPopularProducts", selectedCategory],
     queryFn: async () => {
       const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`, {
-        params: { category: selectedCategory === "All Items" ? undefined : selectedCategory },
+        params: { category: selectedCategory === "ALL COLLECTIONS" ? undefined : selectedCategory },
       });
       return res?.data && res?.data?.data;
     },
@@ -44,19 +44,19 @@ const MostPopularItem = () => {
   };
 
   const categories = [
-    "All Items",
-    "Women Items",
-    "Men Items",
-    "Health and Beauty",
-    "Baby and Kids",
-    "Gadget Items",
-    "Kitchen Items",
-    "Bag Items",
-    "Home and Living",
-    "100 TK Items",
-    "Cosmetics and Accessories",
-    "Electronics and Appliances",
-    "Fashion and Accessories",
+    "ALL COLLECTIONS",
+    "BAGS COLLECTIONS",
+    "SHOES COLLECTIONS",
+    "WALLET & CARDHOLDERS COLLECTIONS",
+    "LUGGAGE COLLECTIONS",
+    "WATCH COLLECTIONS",
+    "CLOTHES COLLECTIONS",
+    "JEWELLERY COLLECTIONS",
+    "SUNGLASSES COLLECTIONS",
+    "COSMETICS COLLECTIONS",
+    "PERFUMES COLLECTIONS",
+    "BAGS & SHOES COMBO COLLECTIONS",
+    "GIFTS COLLECTIONS",
   ];
 
   if (isPending) {

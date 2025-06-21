@@ -141,7 +141,7 @@ const NavBar = () => {
       Icon: <AiFillHome />,
     },
     {
-      label: "Shops",
+      label: "Shop",
       to: "/shop",
       Icon: <FaStore />,
     },
@@ -158,18 +158,18 @@ const NavBar = () => {
   ];
 
   const categoryOptions = [
-    { category: "Women Items", label: "Women Items" },
-    { category: "Men Items", label: "Men Items" },
-    { category: "Health and Beauty", label: "Health and Beauty" },
-    { category: "Baby and Kids", label: "Baby and Kids" },
-    { category: "Gadget Items", label: "Gadget Items" },
-    { category: "Kitchen Items", label: "Kitchen Items" },
-    { category: "Bag Items", label: "Bag Items" },
-    { category: "Home and Living", label: "Home and Living" },
-    { category: "100 TK Items", label: "100 TK Items" },
-    { category: "Cosmetics and Accessories", label: "Cosmetics and Accessories" },
-    { category: "Electronics and Appliances", label: "Electronics and Appliances" },
-    { category: "Fashion and Accessories", label: "Fashion and Accessories" },
+    { category: "BAGS COLLECTIONS" },
+    { category: "SHOES COLLECTIONS" },
+    { category: "WALLET & CARDHOLDERS" },
+    { category: "LUGGAGE COLLECTIONS" },
+    { category: "WATCH COLLECTIONS" },
+    { category: "CLOTHES COLLECTIONS" },
+    { category: "JEWELLERY COLLECTIONS" },
+    { category: "SUNGLASSES COLLECTIONS" },
+    { category: "COSMETICS COLLECTIONS" },
+    { category: "PERFUMES COLLECTIONS" },
+    { category: "GIFTS COLLECTIONS" },
+    { category: "BAGS & SHOES COMBO" },
   ];
 
   const [theme, toggleTheme] = useTheme();
@@ -217,7 +217,7 @@ const NavBar = () => {
                           onChange={handleSearch}
                         />
                         <button className="absolute right-0 top-5 mr-2" onClick={toggleSearch}>
-                          <MdOutlineClose className="text-slate-800 w-5 h-5 hidden lg:block" />
+                          <MdOutlineClose className="text-slate- dark:text-slate-50 w-5 h-5 hidden lg:block" />
                         </button>
                       </div>
                     </div>
@@ -281,18 +281,16 @@ const NavBar = () => {
                   </div>
 
                   <div className="relative">
-                    <button
-                      className="
-                  w-10 h-10 sm:w-12 sm:h-12 rounded-full dark:text-slate-50 hover:bg-slate-800 dark:hover:text-slate-800 dark:hover:bg-slate-50 focus:outline-none flex items-center justify-center transition-colors duration-300"
+                    <Link
+                      to="/cart"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-full dark:text-slate-50 hover:bg-slate-800 dark:hover:text-slate-800 dark:hover:bg-slate-50 focus:outline-none flex items-center justify-center transition-colors duration-300"
                       type="button"
                     >
                       <div className="w-3.5 h-3.5 flex items-center justify-center bg-[#0DA487]-500 absolute top-1.5 right-1.5 rounded-full text-[10px] leading-none text-white font-medium">
                         <span className="mt-[1px] bg-blue-500 p-1 rounded-full">{cart.length}</span>
                       </div>
-                      <Link to="/cart">
-                        <IoCartOutline className="w-6 h-6" />
-                      </Link>
-                    </button>
+                      <IoCartOutline className="w-6 h-6" />
+                    </Link>
                   </div>
 
                   <div>

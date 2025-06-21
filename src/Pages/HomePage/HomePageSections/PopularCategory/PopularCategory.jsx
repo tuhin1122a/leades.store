@@ -20,27 +20,27 @@ const PopularCategory = () => {
       <div className="grid grid-cols-2 md:col-span-3 lg:grid-cols-6 gap-3 md:gap-5">
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <BiSolidShoppingBags className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></BiSolidShoppingBags>
-          <p className="text-base font-semibold">Bag Items</p>
+          <p className="text-base font-semibold">Bags</p>
         </div>
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <GiGoldBar className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></GiGoldBar>
-          <p className="text-base font-semibold">Cosmetic & Organiser</p>
+          <p className="text-base font-semibold">Shoes</p>
         </div>
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <MdBathtub className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></MdBathtub>
-          <p className="text-base font-semibold">Bathroom Accessories</p>
+          <p className="text-base font-semibold">Wallet & Cardholders</p>
         </div>
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <MdElectricalServices className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></MdElectricalServices>
-          <p className="text-base font-semibold">Electronics Items</p>
+          <p className="text-base font-semibold">Luggage</p>
         </div>
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <FaKitchenSet className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></FaKitchenSet>
-          <p className="text-base font-semibold">Kitchen & Cooking</p>
+          <p className="text-base font-semibold">Watch</p>
         </div>
         <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
           <FaBabyCarriage className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></FaBabyCarriage>
-          <p className="text-base font-semibold">Baby and Kids</p>
+          <p className="text-base font-semibold">Clothes</p>
         </div>
       </div>
     </div>

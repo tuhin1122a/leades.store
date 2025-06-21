@@ -11,104 +11,7 @@ const AddProduct = () => {
 
   // Define categories and their corresponding sub-categories
   const categorySubCategoryMap = {
-    "Women Items": [
-      "Jewelry",
-      "Bags",
-      "Clothing",
-      "Cosmetics",
-      "Shoes",
-      "Accessories",
-      "Watches",
-      "Sportswear",
-      "Swimwear",
-      "Lingerie",
-      "New Women Items",
-    ],
-
-    "Men Items": [
-      "Clothing",
-      "Watches",
-      "Shoes",
-      "Accessories",
-      "Sportswear",
-      "Grooming",
-      "Sunglasses",
-      "Bags",
-      "Wallets",
-      "Belts",
-      "New Men Items",
-    ],
-
-    "Health and Beauty": [
-      "Skincare",
-      "Haircare",
-      "Makeup",
-      "Fragrances",
-      "Health Supplements",
-      "Personal Care",
-      "Beauty Tools",
-      "Oral Care",
-      "Bath & Body",
-      "Men's Grooming",
-      "Spa & Relaxation",
-    ],
-
-    "Baby and Kids": [
-      "Clothing",
-      "Diapers",
-      "Baby Gear",
-      "Feeding",
-      "Toys",
-      "Health & Safety",
-      "Nursery",
-      "Baby Care",
-      "Gifts",
-      "Books",
-      "New Baby Items",
-    ],
-
-    "Gadget Items": [
-      "Smartphones & Accessories",
-      "Wearable Technology",
-      "Audio & Headphones",
-      "Computer Peripherals",
-      "Home Automation",
-      "Gaming Gadgets",
-      "Health & Fitness Gadgets",
-      "Photography & Video Gadgets",
-      "Travel Gadgets",
-      "Novelty Gadgets",
-      "Smartphones",
-      "Cases & Covers",
-      "Screen Protectors",
-      "Chargers & Cables",
-      "Power Banks",
-      "Wireless Earbuds",
-      "Over-Ear Headphones",
-      "Bluetooth Speakers",
-      "Smart Lights",
-      "Smart Plugs",
-      "Smart Thermostats",
-      "Smart Locks",
-      "Security Cameras",
-      "Voice Assistants",
-    ],
-
-    "Kitchen Items": [
-      "Cookware",
-      "Bakeware",
-      "Tableware",
-      "Kitchen Storage",
-      "Kitchen Tools & Gadgets",
-      "Small Appliances",
-      "Cutlery",
-      "Glassware",
-      "Cleaning Supplies",
-      "Food Storage",
-      "New Kitchen Items",
-    ],
-
-    "Bag Items": [
+    "BAGS COLLECTIONS": [
       "Luxury Bags",
       "Vanity Bags",
       "Tote Bags",
@@ -121,96 +24,117 @@ const AddProduct = () => {
       "Messenger Bags",
       "Belt Bags",
       "Laptop Bags",
-      "Portable Hyperbaric Bags",
       "Gym Bags",
       "Coin Purses",
-      "Bermuda Bags",
       "Backpacks",
       "New Bag Items",
     ],
 
-    "Home and Living": [
-      "Tools & Hardware",
-      "Building Materials",
-      "Plumbing",
-      "Electrical",
-      "Paint & Supplies",
-      "Flooring",
-      "Lighting",
-      "Furniture",
-      "Outdoor Living",
-      "Home Decor",
-      "Others",
+    "SHOES COLLECTIONS": [
+      "Casual Shoes",
+      "Formal Shoes",
+      "Sports Shoes",
+      "Sandals & Flip-Flops",
+      "Boots",
+      "Sneakers",
+      "Loafers",
+      "Slippers",
+      "New Shoe Items",
     ],
 
-    "Home & Living": [
-      "Furniture",
-      "Home Decor",
-      "Kitchen & Dining",
-      "Bedding & Bath",
-      "Storage & Organization",
-      "Home Appliances",
-      "Pet Supplies",
-      "Lighting",
-      "Outdoor Furniture",
-      "Cleaning Supplies",
-      "New Home Items",
+    "WALLET & CARDHOLDERS": [
+      "Leather Wallets",
+      "Cardholders",
+      "Coin Purses",
+      "Travel Wallets",
+      "RFID Wallets",
+      "New Wallet Items",
     ],
 
-    "100 TK Items": [
-      "Kitchen Tools",
-      "Household Essentials",
-      "Stationery",
-      "Cleaning Supplies",
-      "Personal Care Items",
-      "Toys",
-      "Gardening Tools",
-      "Pet Accessories",
-      "Storage Solutions",
-      "Decorative Items",
-      "New 100 TK Items",
+    "LUGGAGE COLLECTIONS": [
+      "Suitcases",
+      "Travel Bags",
+      "Duffel Bags",
+      "Carry-ons",
+      "Backpacks",
+      "Luggage Sets",
+      "Laptop Bags",
+      "Travel Accessories",
+      "New Luggage Items",
     ],
 
-    "Cosmetics and Accessories": [
+    "WATCH COLLECTIONS": [
+      "Men's Watches",
+      "Women's Watches",
+      "Smartwatches",
+      "Luxury Watches",
+      "Sport Watches",
+      "Watch Accessories",
+      "New Watch Items",
+    ],
+
+    "CLOTHES COLLECTIONS": [
+      "Men's Clothing",
+      "Women's Clothing",
+      "Kids' Clothing",
+      "Sportswear",
+      "Formal Wear",
+      "Casual Wear",
+      "Outerwear",
+      "Underwear & Lingerie",
+      "New Clothes Items",
+    ],
+
+    "JEWELLERY COLLECTIONS": [
+      "Necklaces",
+      "Earrings",
+      "Bracelets",
+      "Rings",
+      "Watches",
+      "Anklets",
+      "Brooches & Pins",
+      "New Jewellery Items",
+    ],
+
+    "SUNGLASSES COLLECTIONS": [
+      "Men's Sunglasses",
+      "Women's Sunglasses",
+      "Kids' Sunglasses",
+      "Sport Sunglasses",
+      "Polarized Sunglasses",
+      "New Sunglasses Items",
+    ],
+
+    "COSMETICS COLLECTIONS": [
       "Face Makeup",
       "Eye Makeup",
       "Lip Makeup",
       "Skincare",
       "Nail Products",
-      "Fragrances",
-      "Hair Care",
-      "Bath & Body",
-      "Men’s Grooming",
       "Makeup Tools",
-      "Others",
+      "Fragrances",
+      "Bath & Body",
+      "New Cosmetics Items",
     ],
 
-    "Electronics and Appliances": [
-      "Smartphones",
-      "Laptops & Computers",
-      "Cameras & Photography",
-      "Audio & Headphones",
-      "Wearable Technology",
-      "Kitchen Appliances",
-      "Home Appliances",
-      "Personal Care Appliances",
-      "Health & Fitness Gadgets",
-      "Gaming Consoles",
-      "Smart Home Devices",
+    "PERFUMES COLLECTIONS": [
+      "Men's Perfumes",
+      "Women's Perfumes",
+      "Unisex Perfumes",
+      "Body Mists",
+      "Perfume Sets",
+      "New Perfume Items",
     ],
 
-    "Fashion and Accessories": [
-      "Men's Fashion",
-      "Women's Fashion",
-      "Kids' Fashion",
-      "Jewelry",
-      "Handbags & Wallets",
-      "Watches",
-      "Shoes",
-      "Accessories",
-      "Sunglasses",
-      "Hats & Caps",
-      "Scarves & Wraps",
+    "BAGS & SHOES COMBO": ["Bag & Shoe Sets", "Matching Bags & Shoes", "Gift Sets", "New Combo Items"],
+
+    "GIFTS COLLECTIONS": [
+      "Gift Sets",
+      "Personalized Gifts",
+      "Corporate Gifts",
+      "Greeting Cards",
+      "Gift Wrapping",
+      "New Gift Items",
     ],
   };
 
@@ -349,6 +273,7 @@ const AddProduct = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-10">
           {/* Product Category */}
+          {/* Product Category */}
           <div className="w-full mb-4">
             <label className="block text-sm font-bold mb-2" htmlFor="category">
               Category
@@ -357,22 +282,15 @@ const AddProduct = () => {
               id="category"
               name="category"
               {...register("category")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
               onChange={(e) => handleCategoryChange(e.target.value)}
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Category</option>
-              <option value="Women Items">Women Items</option>
-              <option value="Men Items">Men Items</option>
-              <option value="Health and Beauty">Health and Beauty</option>
-              <option value="Baby and Kids">Baby and Kids</option>
-              <option value="Gadget Items">Gadget Items</option>
-              <option value="Kitchen Items">Kitchen Items</option>
-              <option value="Bag Items">Bag Items</option>
-              <option value="Home and Living">Home and Living</option>
-              <option value="100 TK Items">100 TK Items</option>
-              <option value="Cosmetics and Accessories">Cosmetics and Accessories</option>
-              <option value="Electronics and Appliances">Electronics and Appliances</option>
-              <option value="Fashion and Accessories">Fashion and Accessories</option>
+              {Object.keys(categorySubCategoryMap).map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
             </select>
           </div>
 
