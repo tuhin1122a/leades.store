@@ -3,7 +3,7 @@ import ProductCard from "../../HomePageCard/ProductCard/ProductCard";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 
-const HundredTakaItems = () => {
+const GiftICollections = () => {
   const [showAllProducts, setShowAllProducts] = useState(false);
   const [favorites, setFavorites] = useState([]);
   const [displayedProducts, setDisplayedProducts] = useState([]);
@@ -13,10 +13,10 @@ const HundredTakaItems = () => {
     data: hundredTakaProducts,
     refetch,
   } = useQuery({
-    queryKey: ["hundredTakaProducts"],
+    queryKey: ["giftICollections"],
     queryFn: async () => {
       const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`, {
-        params: { category: "100 TK Items" },
+        params: { category: "GIFTS COLLECTIONS" },
       });
 
       return res?.data && res?.data?.data;
@@ -63,7 +63,7 @@ const HundredTakaItems = () => {
       {/* Title of this section */}
       <div className="relative mb-5 md:mb-8 lg:mb-10 text-neutral-900 dark:text-neutral-50">
         <h2 className="font-primary text-2xl md:text-3xl lg:text-4xl font-semibold text-center lg:text-start">
-          100 TK Items<span>! </span>
+          Gifts Collections<span>! </span>
         </h2>
       </div>
 
@@ -94,4 +94,4 @@ const HundredTakaItems = () => {
   );
 };
 
-export default HundredTakaItems;
+export default GiftICollections;
