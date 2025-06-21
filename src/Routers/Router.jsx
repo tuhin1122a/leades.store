@@ -36,6 +36,7 @@ import UpdateSlider from "../Pages/DashboardPages/AdminDashboardPages/UpdateSlid
 import ProductBySubCategory from "../Pages/CategoryPages/ProductBySubCategory/ProductBySubCategory";
 import ProductByCategory from "../Pages/CategoryPages/ProductByCategory/ProductByCategory";
 import OrderSuccess from "../Pages/HomePage/HomePageCard/OrderSuccess/OrderSuccess";
+import UpdateWebsite from "../Pages/DashboardPages/AdminDashboardPages/UpdateWebsite/UpdateWebsite";
 
 const router = createBrowserRouter([
   {
@@ -86,6 +87,10 @@ const router = createBrowserRouter([
       {
         path: "",
         element: <WelcomeDashboard></WelcomeDashboard>,
+      },
+      {
+        path: "/dashboard/update-settings",
+        element: <UpdateWebsite></UpdateWebsite>,
       },
       {
         path: "/dashboard/addProduct",
@@ -171,10 +176,10 @@ const router = createBrowserRouter([
         path: "",
         element: <ProductBySubCategory></ProductBySubCategory>,
       },
-      // {
-      //   path: "category/:category",
-      //   element: <ProductByCategory></ProductByCategory>,
-      // },
+      {
+        path: "category/:category",
+        element: <ProductByCategory></ProductByCategory>,
+      },
     ],
   },
 

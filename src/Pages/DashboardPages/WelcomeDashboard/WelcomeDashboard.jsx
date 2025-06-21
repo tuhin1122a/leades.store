@@ -9,6 +9,7 @@ import useAdmin from "../../../Hooks/useAdmin";
 import useCustomer from "../../../Hooks/useCustomer";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 const WelcomeDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -110,12 +111,12 @@ const WelcomeDashboard = () => {
                 An ecommerce dashboard has just that purpose. It provides your ecommerce team with a clear overview of key
                 financial and website KPIs at any time.
               </p>
-              <button
-                type="button"
+              <Link
+                to="/dashboard/update-settings"
                 className="text-slate-50 btn bg-blue-500 hover:bg-blue-600 border-blue-500 hover:text-slate-50 hover:border-blue-600 focus:text-slate-50 focus:bg-blue-600 focus:border-blue-600 focus:ring focus:ring-blue-500/20 active:text-slate-50 active:bg-blue-600 active:border-blue-600 active:ring active:ring-blue-500/20 dark:ring-blue-400/20"
               >
-                Take a Product
-              </button>
+                Go To Settings
+              </Link>
             </div>
             <div className="hidden col-span-12 2xl:col-span-3 lg:col-span-2 lg:col-start-11 2xl:col-start-10 lg:block">
               <img src={image_one} alt="" className="h-40 ltr:2xl:ml-auto rtl:2xl:mr-auto" />
