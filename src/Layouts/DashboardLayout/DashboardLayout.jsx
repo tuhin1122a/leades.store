@@ -13,6 +13,7 @@ import { CiLight } from "react-icons/ci";
 import { TfiLayoutSlider } from "react-icons/tfi";
 import { TbTruckReturn } from "react-icons/tb";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
+import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
 
 const DashboardLayout = () => {
   const adminOptions = (
@@ -119,6 +120,7 @@ const DashboardLayout = () => {
           <div className="lg:w-10/12 bg-slate-100 text-slate-800 dark:bg-[#0F1824] dark:text-slate-50">
             <div className="overflow-y-auto max-h-[100vh] p-3 md:p-4 lg:p-5">
               <Outlet />
+              <BottomNavbar></BottomNavbar>
             </div>
           </div>
         </div>

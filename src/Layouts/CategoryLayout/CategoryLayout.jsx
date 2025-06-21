@@ -3,6 +3,7 @@ import NavBar from "../../Pages/SharedPages/NavBar/NavBar";
 import Footer from "../../Pages/SharedPages/Footer/Footer";
 import PromoSectionTwo from "../../Pages/SharedPages/PromoSectionTwo/PromoSectionTwo";
 import useTheme from "../../Hooks/useTheme";
+import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
 
 const CategoryLayout = () => {
   const { isDarkMode } = useTheme();
@@ -14,6 +15,7 @@ const CategoryLayout = () => {
         <Outlet></Outlet>
         <PromoSectionTwo></PromoSectionTwo>
         <Footer></Footer>
+        <BottomNavbar></BottomNavbar>
       </div>
     </div>
   );

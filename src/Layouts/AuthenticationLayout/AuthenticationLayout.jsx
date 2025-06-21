@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import NavBar from "../../Pages/SharedPages/NavBar/NavBar";
 import Footer from "../../Pages/SharedPages/Footer/Footer";
 import useTheme from "../../Hooks/useTheme";
+import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
 
 const AuthenticationLayout = () => {
   const { isDarkMode } = useTheme();
@@ -11,6 +12,7 @@ const AuthenticationLayout = () => {
         <NavBar></NavBar>
         <Outlet></Outlet>
         <Footer></Footer>
+        <BottomNavbar></BottomNavbar>
       </div>
     </div>
   );

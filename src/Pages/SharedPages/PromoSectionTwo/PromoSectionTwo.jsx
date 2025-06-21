@@ -63,7 +63,7 @@ const PromoSectionTwo = () => {
           </form>
         </div>
         <div className="relative block lg:absolute lg:right-0 lg:bottom-0 mt-10 lg:mt-0 max-w-lg lg:max-w-[calc(50%-40px)]">
-          <img src={image} className="w-[320px] h-[350px] md:h-[560px] lg:w-[560px] lg:h-[615px]" alt="Promo section image" />
+          <img src={image} className="w-[320px] h-[350px] md:h-[560px] lg:w-[560px] lg:h-[585px] rounded-md" alt="Promo section image" />
         </div>
       </div>
     </div>

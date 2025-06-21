@@ -3,6 +3,7 @@ import NavBar from "../../Pages/SharedPages/NavBar/NavBar";
 import Footer from "../../Pages/SharedPages/Footer/Footer";
 import ContactIcons from "../../Components/ContactIcons/ContactIcons";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
+import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
 
 const MainLayout = () => {
   return (
@@ -12,6 +13,7 @@ const MainLayout = () => {
       <Outlet></Outlet>
       <Footer></Footer>
       <ContactIcons></ContactIcons>
+      <BottomNavbar></BottomNavbar>
     </div>
   );
 };

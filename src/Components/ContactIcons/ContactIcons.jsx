@@ -41,8 +41,6 @@ const ContactIcons = () => {
     window.open(`tel:${websiteData?.contactNumber}`);
   };
 
-  console.log(websiteData);
-
   if (isWebsiteDataLoading) {
     return (
       <div className="h-screen flex justify-center items-center">
@@ -52,10 +50,7 @@ const ContactIcons = () => {
   }
 
   return (
-    <div
-      className="fixed bottom-1 md:bottom-2 lg:bottom-3 right-1 md:right-2 lg:right-3 z-[580]"
-      onMouseLeave={handleMouseLeave}
-    >
+    <div className="fixed bottom-16 lg:bottom-3 right-1 md:right-2 lg:right-3 z-[580]" onMouseLeave={handleMouseLeave}>
       <div
         className="bg-green-500 rounded-full p-2.5 mt-1 md:mt-2 lg:mt-3 cursor-pointer"
         style={{ display: isOpen ? "block" : "none" }}
