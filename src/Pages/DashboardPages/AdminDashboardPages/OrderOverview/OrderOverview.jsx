@@ -260,7 +260,7 @@ const OrderOverview = () => {
                   </td>
                 </tr>
                 <tr className="font-semibold">
-                  <td className="px-3.5 pt-3 first:pl-0 last:pr-0 text-slate-500 dark:text-zink-200">Total Amount (TK)</td>
+                  <td className="px-3.5 pt-3 first:pl-0 last:pr-0 text-slate-500 dark:text-zink-200">Total Amount (OMR)</td>
                   <td className="px-3.5 pt-3 first:pl-0 last:pr-0 ltr:text-right rtl:text-left">OMR {order?.total}</td>
                 </tr>
               </tbody>

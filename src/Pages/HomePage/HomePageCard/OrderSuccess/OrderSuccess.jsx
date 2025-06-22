@@ -20,13 +20,13 @@ const OrderSuccess = () => {
             ></path>
           </svg>
         </div>
-        <h2 className="text-2xl font-semibold mb-2">অর্ডার সফল!</h2>
-        <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">আপনার অর্ডার সফলভাবে সম্পন্ন হয়েছে!</p>
-        <p className="text-gray-600 dark:text-gray-400 mb-6">
-          ডেলিভারির জন্য প্রস্তুত করার আগে আমরা ফোন করে নিশ্চিত করবো। ধন্যবাদ।
+        <h2 className="text-2xl font-semibold mb-2">Thank You!!</h2>
+        <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">
+          Your Order Successfully Done. You will get your order within 1-2 Business Days.
         </p>
+        <p className="text-gray-600 dark:text-gray-400 mb-6">We will call to confirm before preparing for delivery.</p>
         <Link to="/" className="bg-[#0DA487] hover:bg-teal-600 text-white px-5 py-2 rounded-lg transition">
-          হোমপেজে ফিরে যান
+          Go To Home
         </Link>
       </div>
     </div>

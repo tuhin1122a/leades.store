@@ -59,7 +59,7 @@ const GiftICollections = () => {
   }
 
   return (
-    <div id="100_tk_items" className="lg:w-[1200px] lg:mx-auto px-2.5 md:px-5 lg:px-0 my-5 md:my-8 lg:my-10">
+    <div id="gifts-collections" className="lg:w-[1200px] lg:mx-auto px-2.5 md:px-5 lg:px-0 my-5 md:my-8 lg:my-10">
       {/* Title of this section */}
       <div className="relative mb-5 md:mb-8 lg:mb-10 text-neutral-900 dark:text-neutral-50">
         <h2 className="font-primary text-2xl md:text-3xl lg:text-4xl font-semibold text-center lg:text-start">

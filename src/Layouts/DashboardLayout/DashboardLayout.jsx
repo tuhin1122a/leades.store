@@ -59,7 +59,7 @@ const DashboardLayout = () => {
   );
 
   return (
-    <div className="font-secondary min-h-screen">
+    <div className="font-secondary min-h-screen mb-[62px] lg:mb-0">
       <ScrollToTop></ScrollToTop>
       <div className="hidden lg:block"></div>
       <div className="drawer">
@@ -150,12 +150,12 @@ const DashboardLayout = () => {
             </div>
 
             <ul className="overflow-y-auto">
-              <li>
+              <li onClick={toggleDrawer}>
                 <ActiveLink to="/dashboard" label="Dashboards" icon={MdDashboard} className="nav-link"></ActiveLink>
               </li>
 
-              <li>{isAdmin ? <> {adminOptions} </> : <></>}</li>
-              <li> {isCustomer ? <> {customerOptions} </> : <></>}</li>
+              {isAdmin && <li onClick={toggleDrawer}> {adminOptions} </li>}
+              {isCustomer && <li onClick={toggleDrawer}> {customerOptions} </li>}
 
               <li>
                 <ActiveLink to="/" label="Go To Home" icon={FaHome} className="nav-link"></ActiveLink>

@@ -8,7 +8,7 @@ const AuthenticationLayout = () => {
   const { isDarkMode } = useTheme();
   return (
     <div className={`${isDarkMode && "dark"}`}>
-      <div className="bg-white text-slate-800 dark:bg-[#0F1824] dark:text-slate-50">
+      <div className="bg-white text-slate-800 dark:bg-[#0F1824] dark:text-slate-50 mb-[62px] lg:mb-0">
         <NavBar></NavBar>
         <Outlet></Outlet>
         <Footer></Footer>
