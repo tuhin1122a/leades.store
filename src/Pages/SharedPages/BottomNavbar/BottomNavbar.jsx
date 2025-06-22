@@ -8,6 +8,7 @@ import useTheme from "../../../Hooks/useTheme";
 import useWebsite from "../../../Hooks/useWebsite";
 import { useQuery } from "@tanstack/react-query";
 import { BsCart3 } from "react-icons/bs";
+import { FaShop } from "react-icons/fa6";
 const BottomNavbar = () => {
   const { user } = useContext(AuthContext);
   const [theme, toggleTheme] = useTheme();
@@ -38,6 +39,12 @@ const BottomNavbar = () => {
           <Link to="/" className="flex-1 flex flex-col items-center gap-1 text-white">
             <FaHome size={22} />
             <p className="text-xs font-primary font-medium">Home</p>
+          </Link>
+
+          {/* Shop */}
+          <Link to="/shop" className="flex-1 flex flex-col items-center gap-1 text-white">
+            <FaShop size={22} />
+            <p className="text-xs font-primary font-medium">Shop</p>
           </Link>
 
           {/* Cart */}
