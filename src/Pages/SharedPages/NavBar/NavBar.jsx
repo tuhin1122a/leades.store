@@ -390,6 +390,7 @@ const NavBar = () => {
               <RxCross2 className="text-2xl text-gray-800 dark:text-gray-100" />
             </button>
           </div>
+
           {/* Header buttons */}
           <div className="flex justify-between items-center mt-2.5 border-b border-gray-300 dark:border-gray-700">
             <button

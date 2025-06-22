@@ -14,8 +14,19 @@ import { TfiLayoutSlider } from "react-icons/tfi";
 import { TbTruckReturn } from "react-icons/tb";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
 import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
+import { useState } from "react";
+import { RxCross2 } from "react-icons/rx";
 
 const DashboardLayout = () => {
+  const [isAdmin] = useAdmin();
+  const [isCustomer] = useCustomer();
+
+  const [theme, toggleTheme] = useTheme();
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const toggleDrawer = () => {
+    setIsDrawerOpen(!isDrawerOpen);
+  };
+
   const adminOptions = (
     <>
       <ActiveLink to="/dashboard/allUsers" label="All Users" icon={FcConferenceCall} className="nav-link" />
@@ -47,11 +58,6 @@ const DashboardLayout = () => {
     </>
   );
 
-  const [isAdmin] = useAdmin();
-  const [isCustomer] = useCustomer();
-
-  const [theme, toggleTheme] = useTheme();
-
   return (
     <div className="font-secondary min-h-screen">
       <ScrollToTop></ScrollToTop>
@@ -61,11 +67,9 @@ const DashboardLayout = () => {
         <div className="drawer-content lg:flex">
           <div className="w-full lg:w-2/12 bg-white dark:bg-[#132337] overflow-y-auto max-h-[100vh] lg:h-screen">
             <div className="flex justify-start">
-              <div className="flex-none lg:hidden">
-                <label htmlFor="my-drawer-3" className="btn btn-square btn-ghost">
-                  <GrMenu className="w-6 h-6 dark:text-white" />
-                </label>
-              </div>
+              <button onClick={toggleDrawer} tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+                <GrMenu className="w-6 h-6 dark:text-white" />
+              </button>
 
               <div className="w-full hidden lg:flex justify-center items-center lg:mt-2">
                 <Link to="/dashboard" className="text-center block">
@@ -126,46 +130,63 @@ const DashboardLayout = () => {
         </div>
 
         {/* Side Drawer */}
-        <div className="drawer-side">
-          <label htmlFor="my-drawer-3" className="drawer-overlay overflow-x-auto max-h-[100vh]"></label>
-          <ul className="p-4 w-2/3 md:w-1/3 max-h-screen bg-white dark:bg-[#132337] grid grid-cols-1 overflow-y-auto">
-            <li>
-              <ActiveLink to="/dashboard" label="Dashboards" icon={MdDashboard} className="nav-link"></ActiveLink>
-            </li>
-
-            <li>{isAdmin ? <> {adminOptions} </> : <></>}</li>
-            <li> {isCustomer ? <> {customerOptions} </> : <></>}</li>
-
-            <li>
-              <ActiveLink to="/" label="Go To Home" icon={FaHome} className="nav-link"></ActiveLink>
-            </li>
-
-            <li>
-              <button
-                onClick={toggleTheme}
-                className="w-full px-5 py-2 mb-1 text-base text-primary hover:bg-slate-300 dark:hover:bg-[#1C2E45] dark:hover:text-blue dark:text-neutral-100 text-start flex justify-start items-center gap-2"
+        {isDrawerOpen && (
+          <div className="fixed left-0 top-0 w-[70vw] h-screen bg-gray-100 dark:bg-[#132337] z-[1001] shadow-lg overflow-y-auto transition-all duration-300 ease-in-out">
+            <div className="flex justify-between items-center px-2.5 pt-5 pb-2.5">
+              <Link
+                to="/"
+                className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-primary"
               >
-                {theme === "dark" ? (
-                  <>
-                    <div className="flex justify-start items-center">
-                      <CiLight className="w-5 h-5 mr-2 inline" />
-                      <span>Light Mode</span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex justify-start items-center">
-                      <MdDarkMode className="w-5 h-5 mr-2 inline" />
-                      <span>Dark Mode</span>
-                    </div>
-                  </>
-                )}
+                LADIESS BAG
+              </Link>
+
+              <button
+                onClick={toggleDrawer}
+                className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 transition"
+                aria-label="Close Menu"
+              >
+                <RxCross2 className="text-2xl text-gray-800 dark:text-gray-100" />
               </button>
-            </li>
-          </ul>
-        </div>
+            </div>
+
+            <ul className="overflow-y-auto">
+              <li>
+                <ActiveLink to="/dashboard" label="Dashboards" icon={MdDashboard} className="nav-link"></ActiveLink>
+              </li>
+
+              <li>{isAdmin ? <> {adminOptions} </> : <></>}</li>
+              <li> {isCustomer ? <> {customerOptions} </> : <></>}</li>
+
+              <li>
+                <ActiveLink to="/" label="Go To Home" icon={FaHome} className="nav-link"></ActiveLink>
+              </li>
+
+              <li>
+                <button
+                  onClick={toggleTheme}
+                  className="w-full px-5 py-2 mb-1 text-base text-primary hover:bg-slate-300 dark:hover:bg-[#1C2E45] dark:hover:text-blue dark:text-neutral-100 text-start flex justify-start items-center gap-2"
+                >
+                  {theme === "dark" ? (
+                    <>
+                      <div className="flex justify-start items-center">
+                        <CiLight className="w-5 h-5 mr-2 inline" />
+                        <span>Light Mode</span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex justify-start items-center">
+                        <MdDarkMode className="w-5 h-5 mr-2 inline" />
+                        <span>Dark Mode</span>
+                      </div>
+                    </>
+                  )}
+                </button>
+              </li>
+            </ul>
+          </div>
+        )}
       </div>
-      <div>{/* Footer position [if need] */}</div>
     </div>
   );
 };
