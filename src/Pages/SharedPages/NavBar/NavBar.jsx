@@ -176,7 +176,7 @@ const NavBar = () => {
 
   return (
     <div className={`sticky top-0 w-full z-[1000]`}>
-      <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50 py-2">
+      <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50">
         <div className="w-full lg:w-[1200px] mx-auto">
           <div className="relative z-10">
             <div className="container mx-auto">
