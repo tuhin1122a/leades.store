@@ -107,8 +107,8 @@ const WelcomeDashboard = () => {
             <div className="col-span-12 lg:col-span-8 2xl:col-span-7">
               <h5 className="mb-3 font-normal tracking-wide text-slate-200">Welcome {user?.displayName} 🎉</h5>
               <p className="mb-5 text-slate-400">
-                An ecommerce dashboard has just that purpose. It provides your ecommerce team with a clear overview of key
-                financial and website KPIs at any time.
+                We Provide Qualityfull Products with Affordable Price In Oman.🇴🇲 High quality and distinctive designs to suit
+                all tastes♥️
               </p>
               {isAdmin && (
                 <Link

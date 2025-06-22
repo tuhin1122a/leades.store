@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { TbCurrencyTaka } from "react-icons/tb";
 import { FcManager } from "react-icons/fc";
 import { MdAccessTimeFilled, MdOutlineFileDownload } from "react-icons/md";
-import { HiCurrencyBangladeshi } from "react-icons/hi";
 import { BsQrCode } from "react-icons/bs";
 import { GrStatusGoodSmall } from "react-icons/gr";
 import { FaShippingFast } from "react-icons/fa";
@@ -81,7 +79,7 @@ const OrderOverview = () => {
                 <h6 className="mb-4 text-15">Billing Details</h6>
                 <div>
                   <div className="flex items-center justify-center rounded-md size-12 ltr:float-right rtl:float-left bg-sky-100 dark:bg-sky-500/20">
-                    <TbCurrencyTaka className="w-6 h-6 text-sky-500 fill-sky-200 dark:fill-sky-500/30"></TbCurrencyTaka>
+                    OMR
                   </div>
                 </div>
               </div>
@@ -146,8 +144,8 @@ const OrderOverview = () => {
         {/* Order Amount */}
         <div className="col-span-12 md:col-span-6 lg:col-span-3 2xl:col-span-2 bg-white dark:bg-[#132337] rounded-md">
           <div className="text-center p-5">
-            <div className="flex items-center justify-center mx-auto rounded-full size-14 bg-[#163A46] text-[#163A46] dark:bg-[#163A46]">
-              <HiCurrencyBangladeshi className="w-8 h-8 text-green-600 rounded-full"></HiCurrencyBangladeshi>
+            <div className="flex items-center justify-center mx-auto rounded-full size-14 bg-[#163A46] text-[#FFFFFF] dark:bg-[#163A46]">
+              OMR
             </div>
             <h5 className="mt-4 mb-2 dark:text-slate-50 text-lg font-secondary font-semibold">{order?.total}</h5>
             <p className="uppercase text-slate-500 dark:text-zink-200 text-base">ORDER AMOUNT</p>

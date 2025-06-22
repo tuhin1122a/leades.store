@@ -3,7 +3,7 @@ import { FaStar, FaShippingFast, FaPlay } from "react-icons/fa";
 import { HiOutlineCurrencyBangladeshi } from "react-icons/hi";
 import { FaPlus, FaMinus } from "react-icons/fa6";
 import { IoBagCheckOutline, IoCartOutline } from "react-icons/io5";
-import { TbTruckReturn, TbWorld } from "react-icons/tb";
+import { TbTruckDelivery, TbTruckReturn, TbWorld } from "react-icons/tb";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../ProductCard/ProductCard";
 import { AuthContext } from "../../../../Providers/AuthProvider/AuthProvider";
@@ -164,6 +164,26 @@ const ProductDetailsCard = () => {
         })}
       </ul>
     );
+  };
+
+  const getDeliveryDate = () => {
+    // Get today's date
+    let today = new Date();
+
+    // Add two days to today's date
+    let deliveryDate = new Date(today);
+    deliveryDate.setDate(deliveryDate.getDate() + 2);
+
+    // Array of month names for formatting
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    // Array of weekday names for formatting
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // Format the delivery date
+    let formattedDate = `${deliveryDate.getDate()} ${months[deliveryDate.getMonth()]}, ${weekdays[deliveryDate.getDay()]}`;
+
+    return formattedDate;
   };
 
   if (isProductLoading || isMatchingProductLoading) {
@@ -378,9 +398,12 @@ const ProductDetailsCard = () => {
 
                   {/* Contact Information */}
                   <div className="my-5">
-                    <div className="">
-                      <p className="text-base font-semibold text-slate-800 dark:text-slate-50">
-                        যেকোনো প্রয়োজনে: +880 1990-248187
+                    <div className="text-base font-semibold font-primary text-slate-800 dark:text-slate-50 flex items-center gap-1">
+                      <div className="p-2 rounded-full bg-blue-200 dark:bg-blue-700 transition" aria-label="Close Menu">
+                        <TbTruckDelivery className="text-2xl text-blue-800 dark:text-blue-100" />
+                      </div>{" "}
+                      <p>
+                        Estimated Delivery Day, <span className="text-blue-500"> {getDeliveryDate()}</span>
                       </p>
                     </div>
 
