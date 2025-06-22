@@ -14,17 +14,47 @@ import { TfiLayoutSlider } from "react-icons/tfi";
 import { TbTruckReturn } from "react-icons/tb";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
 import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { RxCross2 } from "react-icons/rx";
+import { AuthContext } from "../../Providers/AuthProvider/AuthProvider";
+import Swal from "sweetalert2";
+import { CgLogOut } from "react-icons/cg";
 
 const DashboardLayout = () => {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [theme, toggleTheme] = useTheme();
   const [isAdmin] = useAdmin();
   const [isCustomer] = useCustomer();
+  const { logOut } = useContext(AuthContext);
 
-  const [theme, toggleTheme] = useTheme();
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const toggleDrawer = () => {
     setIsDrawerOpen(!isDrawerOpen);
+  };
+
+  const handleLogout = () => {
+    Swal.fire({
+      title: "Logout",
+      text: "Are you sure you want to logout?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, logout!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Perform the logout action
+        logOut();
+
+        // Show success sweet alert
+        Swal.fire({
+          title: "Logout Successful",
+          text: "You have been successfully logged out.",
+          icon: "success",
+        }).then(() => {
+          // Redirect or perform any additional actions after logout
+        });
+      }
+    });
   };
 
   const adminOptions = (
@@ -118,6 +148,15 @@ const DashboardLayout = () => {
                     )}
                   </button>
                 </li>
+
+                <li>
+                  <button
+                    onClick={handleLogout}
+                    className="w-full px-5 py-2 mb-1 text-base text-primary hover:bg-slate-300 dark:hover:bg-[#1C2E45] dark:hover:text-blue dark:text-neutral-100 text-start flex justify-start items-center gap-2"
+                  >
+                    <CgLogOut className="w-5 h-5 inline"></CgLogOut> Logout
+                  </button>
+                </li>
               </ul>
             </div>
           </div>
@@ -181,6 +220,15 @@ const DashboardLayout = () => {
                       </div>
                     </>
                   )}
+                </button>
+              </li>
+
+              <li>
+                <button
+                  onClick={handleLogout}
+                  className="w-full px-5 py-2 mb-1 text-base text-primary hover:bg-slate-300 dark:hover:bg-[#1C2E45] dark:hover:text-blue dark:text-neutral-100 text-start flex justify-start items-center gap-2"
+                >
+                 <CgLogOut className="w-5 h-5 inline"></CgLogOut> Logout
                 </button>
               </li>
             </ul>

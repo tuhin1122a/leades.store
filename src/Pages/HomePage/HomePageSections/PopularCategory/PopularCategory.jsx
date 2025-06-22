@@ -1,9 +1,11 @@
-import { FaBabyCarriage } from "react-icons/fa";
-import { FaKitchenSet } from "react-icons/fa6";
-import { MdBathtub } from "react-icons/md";
-import { GiGoldBar } from "react-icons/gi";
-import { BiSolidShoppingBags } from "react-icons/bi";
-import { MdElectricalServices } from "react-icons/md";
+import { Link } from "react-router-dom";
+
+import watch from "../../../../assets/Categories/watch.png";
+import wallet from "../../../../assets/Categories/wallet.png";
+import shoes from "../../../../assets/Categories/shoes.png";
+import luggage from "../../../../assets/Categories/luggage.png";
+import clothes from "../../../../assets/Categories/clothes.png";
+import bags from "../../../../assets/Categories/bags.png";
 
 const PopularCategory = () => {
   return (
@@ -18,30 +20,71 @@ const PopularCategory = () => {
       {/* Section details */}
 
       <div className="grid grid-cols-2 md:col-span-3 lg:grid-cols-6 gap-3 md:gap-5">
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <BiSolidShoppingBags className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></BiSolidShoppingBags>
-          <p className="text-base font-semibold">Bags</p>
-        </div>
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <GiGoldBar className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></GiGoldBar>
-          <p className="text-base font-semibold">Shoes</p>
-        </div>
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <MdBathtub className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></MdBathtub>
-          <p className="text-base font-semibold">Wallet & Cardholders</p>
-        </div>
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <MdElectricalServices className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></MdElectricalServices>
-          <p className="text-base font-semibold">Luggage</p>
-        </div>
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <FaKitchenSet className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></FaKitchenSet>
-          <p className="text-base font-semibold">Watch</p>
-        </div>
-        <div className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50">
-          <FaBabyCarriage className="w-10 h-10 text-[#0DA487] group-hover:text-slate-50 md:w-12 md:h-12 lg:w-14 lg:h-14 mb-2"></FaBabyCarriage>
-          <p className="text-base font-semibold">Clothes</p>
-        </div>
+        {/* BAGS COLLECTIONS */}
+        <Link
+          to={`/category/product-category/BAGS COLLECTIONS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={bags} alt="Bags" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">BAGS COLLECTIONS</p>
+        </Link>
+
+        {/* SHOES COLLECTIONS */}
+        <Link
+          to={`/category/product-category/SHOES COLLECTIONS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={shoes} alt="Shoes" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">SHOES COLLECTIONS</p>
+        </Link>
+
+        {/* WALLET & CARDHOLDERS */}
+        <Link
+          to={`/category/product-category/WALLET & CARDHOLDERS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={wallet} alt="Wallet" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">WALLET & CARDHOLDERS</p>
+        </Link>
+
+        {/* LUGGAGE COLLECTIONS */}
+        <Link
+          to={`/category/product-category/LUGGAGE COLLECTIONS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={luggage} alt="Luggage" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">LUGGAGE COLLECTIONS</p>
+        </Link>
+
+        {/* WATCH COLLECTIONS */}
+        <Link
+          to={`/category/product-category/WATCH COLLECTIONS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={watch} alt="Watch" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">WATCH COLLECTIONS</p>
+        </Link>
+
+        {/* CLOTHES COLLECTIONS */}
+        <Link
+          to={`/category/product-category/CLOTHES COLLECTIONS`}
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+        >
+          <div className="w-20 h-20 mb-2">
+            <img src={clothes} alt="Clothes" className="w-[80px] h-[80px] object-contain" />
+          </div>
+          <p className="text-xs font-medium">CLOTHES COLLECTIONS</p>
+        </Link>
       </div>
     </div>
   );
