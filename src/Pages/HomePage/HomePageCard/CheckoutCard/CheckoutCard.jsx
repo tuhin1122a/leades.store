@@ -342,14 +342,14 @@ const CheckoutCard = () => {
 
               <div>
                 {myCartProducts?.map((product) => (
-                  <div key={product?.id} className="rounded-lg p-3 flex items-center">
+                  <div key={product?._id} className="rounded-lg p-3 flex items-center">
                     <div className="flex-shrink-0 w-20 lg:w-24">
                       <img src={product?.imageUrl} alt={product?.name} className="w-full h-auto rounded-md" />
                     </div>
                     <div className="flex-grow ml-2 lg:ml-3">
                       <Link
                         className="text-sm lg:text-base font-primary font-semibold dark:text-slate-50 transition-colors mb-1 hover:underline hover:text-blue-500"
-                        to={`/product-details/${product?.id}`}
+                        to={`/product-details/${product?._id}`}
                       >
                         {product?.name?.length >= getSliceLength()
                           ? product?.name.slice(0, getSliceLength()) + "..."

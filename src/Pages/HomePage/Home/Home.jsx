@@ -2,7 +2,7 @@ import TopBanner from "../HomePageSections/TopBanner/TopBanner";
 import MostPopularItem from "../HomePageSections/MostPopularItem/MostPopularItem";
 import NewArrivals from "../HomePageSections/NewArrivals/NewArrivals";
 import PopularCategory from "../HomePageSections/PopularCategory/PopularCategory";
-import GiftICollections from "../HomePageSections/GiftICollections/GiftICollections";
+import CategoryWiseProducts from "../HomePageSections/CategoryWiseProducts/CategoryWiseProducts";
 
 const Home = () => {
   return (
@@ -12,7 +12,7 @@ const Home = () => {
         <NewArrivals></NewArrivals>
         <PopularCategory></PopularCategory>
         <MostPopularItem></MostPopularItem>
-        <GiftICollections></GiftICollections>
+        <CategoryWiseProducts></CategoryWiseProducts>
       </div>
     </div>
   );

@@ -84,14 +84,14 @@ const CartPage = () => {
         <div className="grid grid-cols-12">
           <div className="col-span-12 lg:col-span-8 mb-5 lg:mb-0 lg:me-5 rounded-md border">
             {cart.map((product) => (
-              <div key={product?.id} className="rounded-lg p-2.5 lg:p-4 flex items-center mb-4">
+              <div key={product?._id} className="rounded-lg p-2.5 lg:p-4 flex items-center mb-4">
                 <div className="flex-shrink-0 w-20 lg:w-24">
                   <img src={product?.imageUrl} alt={product?.name} className="w-full h-auto rounded-md" />
                 </div>
                 <div className="flex-grow ml-2 lg:ml-3">
                   <Link
                     className="text-lg font-secondary font-semibold dark:text-secondary transition-colors mb-1 hover:underline hover:text-blue-500"
-                    to={`/product-details/${product?.id}`}
+                    to={`/product-details/${product?._id}`}
                   >
                     {product?.name?.length >= getSliceLength()
                       ? product?.name.slice(0, getSliceLength()) + "..."

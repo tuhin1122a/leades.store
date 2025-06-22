@@ -45,13 +45,13 @@ const ProductBySubCategory = () => {
   }
 
   return (
-    <div className="lg:w-[1200px] lg:mx-auto px-2.5 md:px-5 lg:px-0 my-2.5 md:my-3.5 lg:my-5 font-primary">
+    <div className="w-full lg:w-[1200px] lg:mx-auto px-2.5 md:px-5 lg:px-0 my-2.5 md:my-3.5 lg:my-5 font-primary">
       {products?.length > 0 ? (
         <div className="grid gap-3 md:gap-4 lg:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-5 mt-10">
           {products?.map((product) => (
             <ProductCard
-              key={product?.id}
-              id={product?.id}
+              key={product?._id}
+              id={product?._id}
               product={product}
               handleFavoriteClick={handleFavoriteClick}
               favorites={favorites}

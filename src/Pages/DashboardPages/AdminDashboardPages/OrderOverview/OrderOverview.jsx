@@ -197,7 +197,7 @@ const OrderOverview = () => {
               <tbody>
                 {/* Iterate over each product in the order */}
                 {order?.products.map((product) => (
-                  <tr key={product?.id}>
+                  <tr key={product?._id}>
                     <td className="px-3.5 py-4 border-b border-dashed first:pl-0 last:pr-0 border-slate-200 dark:border-zink-500">
                       <div className="flex justify-start items-start gap-3">
                         {/* Render product image */}
@@ -207,7 +207,7 @@ const OrderOverview = () => {
                         <div className="grow">
                           {/* Render product name */}
                           <h6 className="mb-1 text-15 hover:text-blue-500 hover:underline">
-                            <Link to={`/product-details/${product?.id}`}>{product?.name}</Link>
+                            <Link to={`/product-details/${product?._id}`}>{product?.name}</Link>
                           </h6>
                           <div className="flex text-gray-600 text-sm md:text-base">
                             <span className="mr-2">
