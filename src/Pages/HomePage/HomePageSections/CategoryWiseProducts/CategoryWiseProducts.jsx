@@ -38,9 +38,8 @@ const CategoryWiseProducts = () => {
         { category: "SHOES COLLECTIONS" },
         { category: "WALLET & CARDHOLDERS" },
         { category: "LUGGAGE COLLECTIONS" },
-        { category: "WATCH COLLECTIONS" },
+        { category: "BAGS & SHOES COMBO" },
         { category: "CLOTHES COLLECTIONS" },
-        { category: "GIFTS COLLECTIONS" },
       ].map((category, index) => (
         <div key={index}>
           <div className="w-full px-2.5 md:px-5 lg:px-0 py-5 lg:py-6 2xl:py-7 flex justify-between items-center border-t border-gray-300 dark:border-gray-700">

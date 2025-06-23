@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavBar from "../../Pages/SharedPages/NavBar/NavBar";
 import Footer from "../../Pages/SharedPages/Footer/Footer";
-import PromoSectionTwo from "../../Pages/SharedPages/PromoSectionTwo/PromoSectionTwo";
 import BottomNavbar from "../../Pages/SharedPages/BottomNavbar/BottomNavbar";
 import ScrollToTop from "../../Components/ScrollToTop/ScrollToTop";
 
@@ -11,7 +10,6 @@ const CategoryLayout = () => {
       <ScrollToTop></ScrollToTop>
       <NavBar></NavBar>
       <Outlet></Outlet>
-      <PromoSectionTwo></PromoSectionTwo>
       <Footer></Footer>
       <BottomNavbar></BottomNavbar>
     </div>

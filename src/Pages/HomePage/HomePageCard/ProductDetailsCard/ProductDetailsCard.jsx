@@ -11,6 +11,7 @@ import Swal from "sweetalert2";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { FcOk } from "react-icons/fc";
+import { CiGift } from "react-icons/ci";
 
 // Add this function outside the component to calculate discounted percentage
 const calculateDiscountPercentage = (originalPrice, offerPrice) => {
@@ -225,13 +226,9 @@ const ProductDetailsCard = () => {
 
               <div className="">
                 <div className="mb-5 p-4 rounded-lg bg-gray-100 dark:bg-gray-800 shadow-md">
-                  <div className="mb-2 text-sm">
-                    <span className="text-red-500 font-semibold">বিদ্র:---</span>
-                    <p>
-                      ছবি এবং বর্ণনার সাথে পণ্যর সম্পূর্ণ মিল থাকা সত্ত্বেও আপনি পণ্য গ্রহণ করতে না চাইলে কুরিয়ার চার্জ
-                      ঢাকার মধ্যে ৬০ টাকা এবং ঢাকার বাহিরে হলে ১২০ টাকা ডেলিভারি ম্যানকে প্রদান করে পণ্য সাথে সাথে রিটার্ন
-                      করবেন। পরে কোন কমপ্লেইন বা রিটার্ন গ্রহণযোগ্য নয়!
-                    </p>
+                  <div className="mb-2 text-sm flex items-center gap-3.5">
+                    <CiGift size={50} className="t"></CiGift>
+                    <p>😲Surprise Some lucky orders receive FREE gift cards! Yours might be the next surprise winner.🎉</p>
                   </div>
                 </div>
               </div>
@@ -431,7 +428,7 @@ const ProductDetailsCard = () => {
                         </div>
                         <div className="mt-2.5">
                           <p className="font-semibold text-slate-900 dark:text-slate-100">Free shipping</p>
-                          <p className="text-slate-500 dark:text-slate-50 mt-0.5 text-sm">On orders over OMR 5,000</p>
+                          <p className="text-slate-500 dark:text-slate-50 mt-0.5 text-sm">On orders over OMR 50.00</p>
                         </div>
                       </div>
                       <div className="flex flex-col p-5 rounded-2xl bg-sky-50 dark:bg-[#132337] dark:bg-opacity-90">
