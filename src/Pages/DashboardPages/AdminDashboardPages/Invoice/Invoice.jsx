@@ -24,7 +24,7 @@ const Invoice = () => {
         {/* Header */}
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="font-primary text-2xl font-bold">LADIESS BAG</h1>
+            <h1 className="font-prata text-2xl font-bold">Ladiess Bag</h1>
           </div>
           <div>
             <h4 className="font-semibold text-3xl mb-0 text-[#0DA487]">Invoice</h4>
@@ -60,7 +60,7 @@ const Invoice = () => {
           <div className="flex justify-end items-center">
             <div>
               <h3 className="font-semibold text-lg text-end">Pay To:</h3>
-              <p className="text-sm text-end">LADIESS BAG</p>
+              <p className="text-sm text-end font-prata">Ladiess Bag</p>
               <p className="text-sm text-end">{websiteData?.address}</p>
               <p className="text-sm text-end">{websiteData?.contactNumber}</p>
             </div>

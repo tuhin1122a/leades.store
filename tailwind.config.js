@@ -19,6 +19,7 @@ export default {
       fontFamily: {
         primary: "Poppins",
         secondary: "Public Sans",
+        prata: "Prata",
       },
     },
   },

@@ -45,16 +45,16 @@ const AboutUs = () => {
                   <span className="border-b-2 lg:border-b-4 border-blue pb-1">About Us</span>
                 </h3>
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-3 font-primary">
-                  A Trusted LADIESS BAG Hub For Imported Quality Products
+                  A Trusted Ladiess Bag Hub For Imported Quality Products
                 </h2>
                 <p className="text-xl mb-8 font-secondary">
-                  Welcome to LADIESS BAG, where your satisfaction is our top priority. We specialize in offering a wide array of
-                  high-quality imported products that cater to all your needs. Our collection is carefully curated to ensure
-                  that you receive only the best, whether you're looking for electronics, fashion, home goods, or more. As a
-                  trusted and friendly e-commerce hub, we pride ourselves on our exceptional customer service and commitment
-                  to quality. Shop with confidence at LADIESS BAG, where every purchase promises reliability, value, and a
-                  delightful shopping experience. Join our growing community of satisfied customers and discover the
-                  difference with LADIESS BAG today!
+                  Welcome to Ladiess Bag, where your satisfaction is our top priority. We specialize in offering a wide array
+                  of high-quality imported products that cater to all your needs. Our collection is carefully curated to
+                  ensure that you receive only the best, whether you're looking for electronics, fashion, home goods, or
+                  more. As a trusted and friendly e-commerce hub, we pride ourselves on our exceptional customer service and
+                  commitment to quality. Shop with confidence at Ladiess Bag, where every purchase promises reliability,
+                  value, and a delightful shopping experience. Join our growing community of satisfied customers and discover
+                  the difference with Ladiess Bag today!
                 </p>
               </div>
             </div>

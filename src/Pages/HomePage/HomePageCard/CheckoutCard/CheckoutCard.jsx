@@ -1,5 +1,4 @@
 /* eslint-disable react/no-unescaped-entities */
-import { IoCheckmarkDoneSharp } from "react-icons/io5";
 import { FaTruckArrowRight } from "react-icons/fa6";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
@@ -216,7 +215,6 @@ const CheckoutCard = () => {
                     <div className="sm:ml-8">
                       <h3 className=" text-slate-700 dark:text-slate-300 flex ">
                         <span className="uppercase">SHIPPING ADDRESS</span>
-                        <IoCheckmarkDoneSharp className="w-5 h-5 ms-2"></IoCheckmarkDoneSharp>
                       </h3>
                       <div className="font-semibold mt-1 text-sm"></div>
                     </div>

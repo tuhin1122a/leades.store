@@ -194,9 +194,9 @@ const NavBar = () => {
                 <div className="col-span-8 lg:col-span-3 order-2 lg:order-1 flex justify-center lg:justify-start items-center">
                   <Link
                     to="/"
-                    className="flex justify-start items-center gap-2 text-2xl lg:text-3xl font-bold text-slate-50 font-primary"
+                    className="flex justify-start items-center gap-2 text-2xl lg:text-3xl font-bold text-slate-50 font-prata"
                   >
-                    LADIESS BAG
+                    Ladiess Bag
                   </Link>
                 </div>
 
@@ -377,9 +377,9 @@ const NavBar = () => {
           <div className="flex justify-between items-center px-2.5 pt-5 pb-2.5">
             <Link
               to="/"
-              className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-primary"
+              className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-prata"
             >
-              LADIESS BAG
+              Ladiess Bag
             </Link>
 
             <button

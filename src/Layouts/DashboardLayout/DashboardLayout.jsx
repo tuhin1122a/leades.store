@@ -103,13 +103,13 @@ const DashboardLayout = () => {
 
               <div className="w-full hidden lg:flex justify-center items-center lg:mt-2">
                 <Link to="/dashboard" className="text-center block">
-                  <h1 className="font-primary text-2xl font-bold">LADIESS BAG</h1>
+                  <h1 className="font-prata text-2xl font-bold">Ladiess Bag</h1>
                 </Link>
               </div>
 
               <div className="w-full lg:hidden flex justify-center items-center lg:mt-2">
-                <Link to="/dashboard" className="text-center block text-2xl font-semibold">
-                  LADIESS BAG
+                <Link to="/dashboard" className="text-center block text-2xl font-semibold font-prata">
+                  Ladiess Bag
                 </Link>
               </div>
             </div>
@@ -174,9 +174,9 @@ const DashboardLayout = () => {
             <div className="flex justify-between items-center px-2.5 pt-5 pb-2.5">
               <Link
                 to="/"
-                className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-primary"
+                className="flex justify-start items-center gap-2 text-2xl font-bold text-slate-800 dark:text-slate-50 font-prata"
               >
-                LADIESS BAG
+                Ladiess Bag
               </Link>
 
               <button
@@ -228,7 +228,7 @@ const DashboardLayout = () => {
                   onClick={handleLogout}
                   className="w-full px-5 py-2 mb-1 text-base text-primary hover:bg-slate-300 dark:hover:bg-[#1C2E45] dark:hover:text-blue dark:text-neutral-100 text-start flex justify-start items-center gap-2"
                 >
-                 <CgLogOut className="w-5 h-5 inline"></CgLogOut> Logout
+                  <CgLogOut className="w-5 h-5 inline"></CgLogOut> Logout
                 </button>
               </li>
             </ul>
