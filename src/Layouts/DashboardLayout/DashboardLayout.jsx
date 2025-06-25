@@ -19,13 +19,15 @@ import { RxCross2 } from "react-icons/rx";
 import { AuthContext } from "../../Providers/AuthProvider/AuthProvider";
 import Swal from "sweetalert2";
 import { CgLogOut } from "react-icons/cg";
+import useManager from "../../Hooks/useManager";
 
 const DashboardLayout = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [theme, toggleTheme] = useTheme();
-  const [isAdmin] = useAdmin();
-  const [isCustomer] = useCustomer();
-  const { logOut } = useContext(AuthContext);
+  const [isAdmin, isAdminLoading] = useAdmin();
+  const [isCustomer, isCustomerLoading] = useCustomer();
+  const [isManager, isManagerLoading] = useManager();
+  const { user, logOut } = useContext(AuthContext);
 
   const toggleDrawer = () => {
     setIsDrawerOpen(!isDrawerOpen);
@@ -76,6 +78,18 @@ const DashboardLayout = () => {
     </>
   );
 
+  const managerOptions = (
+    <>
+      <ActiveLink to="/dashboard/allProducts" label="All Products" icon={FaProductHunt} className="nav-link" />
+      <ActiveLink to="/dashboard/pendingOrders" label="Pending Orders" icon={MdOutlinePendingActions} className="nav-link" />
+      <ActiveLink to="/dashboard/confirmedOrders" label="Confirmed Orders" icon={GiConfirmed} className="nav-link" />
+      <ActiveLink to="/dashboard/cancelledOrders" label="Cancelled Orders" icon={FcCancel} className="nav-link" />
+      <ActiveLink to="/dashboard/deliveredOrders" label="Delivered Orders" icon={IoCloudDone} className="nav-link" />
+      <ActiveLink to="/dashboard/returnOrders" label="Return Orders" icon={TbTruckReturn} className="nav-link" />
+      <ActiveLink to="/dashboard/manageSlider" label="Manage Slider" icon={TfiLayoutSlider} className="nav-link" />
+    </>
+  );
+
   const customerOptions = (
     <>
       <ActiveLink to="/dashboard/activeOrders" label="Active Order" icon={FcOk} className="nav-link" />
@@ -87,6 +101,14 @@ const DashboardLayout = () => {
       <ActiveLink to="/dashboard/myReturn" label="My Return" icon={TbTruckReturn} className="nav-link" />
     </>
   );
+
+  if (user && (isAdminLoading || isManagerLoading || isCustomerLoading)) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <span className="loading loading-bars loading-md"></span>
+      </div>
+    );
+  }
 
   return (
     <div className="font-secondary min-h-screen mb-[62px] lg:mb-0">
@@ -119,8 +141,9 @@ const DashboardLayout = () => {
                   <ActiveLink to="/dashboard" label="Dashboards" icon={MdDashboard} className="nav-link"></ActiveLink>
                 </li>
 
-                <li>{isAdmin ? <> {adminOptions} </> : <></>}</li>
-                <li>{isCustomer ? <> {customerOptions} </> : <></>}</li>
+                <li>{isAdmin && <> {adminOptions} </>}</li>
+                <li>{isManager && <> {managerOptions} </>}</li>
+                <li>{isCustomer && <> {customerOptions} </>}</li>
 
                 <li>
                   <ActiveLink to="/" label="Go To Home" icon={FaHome} className="nav-link"></ActiveLink>
@@ -194,6 +217,7 @@ const DashboardLayout = () => {
               </li>
 
               {isAdmin && <li onClick={toggleDrawer}> {adminOptions} </li>}
+              {isManager && <li onClick={toggleDrawer}> {managerOptions} </li>}
               {isCustomer && <li onClick={toggleDrawer}> {customerOptions} </li>}
 
               <li>

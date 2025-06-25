@@ -10,6 +10,7 @@ import useCustomer from "../../../Hooks/useCustomer";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import useManager from "../../../Hooks/useManager";
 
 const WelcomeDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -20,8 +21,9 @@ const WelcomeDashboard = () => {
   const [myDeliveredOrdersCount, setMyDeliveredOrdersCount] = useState(0);
   const [myCancellationsOrdersCount, setMyCancellationsOrdersCount] = useState(0);
   const [myReturnsOrdersCount, setMyReturnsOrdersCount] = useState(0);
-  const [isAdmin] = useAdmin();
-  const [isCustomer] = useCustomer();
+  const [isAdmin, isAdminLoading] = useAdmin();
+  const [isCustomer, isCustomerLoading] = useCustomer();
+  const [isManager, isManagerLoading] = useManager();
 
   const { isPending: isProductsLoading, data: productCount } = useQuery({
     queryKey: ["productCount"],
@@ -79,7 +81,7 @@ const WelcomeDashboard = () => {
     fetchProductAndOrdersCount();
   }, [user?.email]);
 
-  if (isProductsLoading) {
+  if ((user && (isAdminLoading || isManagerLoading || isCustomerLoading)) || isProductsLoading) {
     return (
       <div className="h-screen flex justify-center items-center">
         <span className="loading loading-bars loading-md"></span>
@@ -126,7 +128,7 @@ const WelcomeDashboard = () => {
         </div>
       </div>
 
-      {isAdmin ? (
+      {isAdmin || isManager ? (
         <>
           <div>
             <div className="grid grid-cols-12 gap-5">
