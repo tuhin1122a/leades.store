@@ -67,7 +67,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.emailAddress && <span>Please Write Email Address</span>}
           </p>
         </div>
@@ -86,7 +86,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.whatsappNumber && <span>Please Enter WhatsApp Number</span>}
           </p>
         </div>
@@ -105,7 +105,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.contactNumber && <span>Please Enter Contact Number</span>}
           </p>
         </div>
@@ -124,7 +124,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.messenger && <span>Please Enter Messenger / Page Link</span>}
           </p>
         </div>
@@ -141,7 +141,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.address && <span>Please Enter Address</span>}
           </p>
         </div>
@@ -160,8 +160,82 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.location && <span>Please Enter Location</span>}
+          </p>
+        </div>
+
+        {/* ------- Bank Name ------- */}
+        <div className="relative col-span-12 lg:col-span-6">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">Bank Name</label>
+
+          <input
+            type="text"
+            {...register("bankName", { required: true })}
+            placeholder="BANK MUSCAT"
+            defaultValue={websiteData?.bankName}
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+          />
+
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
+            {errors?.bankName && <span>Please enter the bank name</span>}
+          </p>
+        </div>
+
+        {/* --- Account-holder Name --- */}
+        <div className="relative col-span-12 lg:col-span-6">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Account-holder&nbsp;Name
+          </label>
+
+          <input
+            type="text"
+            {...register("accountHolder", { required: true })}
+            placeholder="Mr X"
+            defaultValue={websiteData?.accountHolder}
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+          />
+
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
+            {errors?.accountHolder && <span>Please enter the account-holder’s name</span>}
+          </p>
+        </div>
+
+        {/* -------- Account No -------- */}
+        <div className="relative col-span-12 lg:col-span-6">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Account&nbsp;Number
+          </label>
+
+          <input
+            type="text"
+            {...register("accountNumber", { required: true })}
+            placeholder="17727283883883"
+            defaultValue={websiteData?.accountNumber}
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+          />
+
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
+            {errors?.accountNumber && <span>Please enter the account number</span>}
+          </p>
+        </div>
+
+        {/* ------ Bank Mobile No ------ */}
+        <div className="relative col-span-12 lg:col-span-6">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Bank&nbsp;Mobile&nbsp;No.
+          </label>
+
+          <input
+            type="tel"
+            {...register("bankMobile", { required: true })}
+            placeholder="0183638383"
+            defaultValue={websiteData?.bankMobile}
+            className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
+          />
+
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
+            {errors?.bankMobile && <span>Please enter the bank’s mobile number</span>}
           </p>
         </div>
 
@@ -177,7 +251,7 @@ const UpdateWebsite = () => {
             className="w-full p-3.5 rounded-md bg-gray-100 dark:bg-dark text-black dark:text-white border border-gray-300 dark:border-gray-700 font-primary text-base font-medium focus:outline-none"
           />
 
-          <p className="text-primary font-primary text-base font-medium mt-2">
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.marquee && <span>Please Enter Marquee</span>}
           </p>
         </div>

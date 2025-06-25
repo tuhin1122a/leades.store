@@ -161,7 +161,17 @@ const AllUsers = () => {
                 <td className="px-4 py-2 text-center">{user?.email}</td>
                 <td className="table-cell px-6 py-4 whitespace-nowrap text-center">
                   {/* Differentiate role color */}
-                  <span className={user.role === "admin" ? "text-green-500" : "text-red-500"}>{user?.role}</span>
+                  <span
+                    className={
+                      user?.role === "admin"
+                        ? "text-green-500"
+                        : user?.role === "manager"
+                        ? "text-yellow-500"
+                        : "text-red-500"
+                    }
+                  >
+                    {user?.role}
+                  </span>
                 </td>
                 <td className="table-cell px-6 py-4 whitespace-nowrap">
                   {/* Differentiate action button color */}
@@ -175,7 +185,7 @@ const AllUsers = () => {
                       }
                     >
                       {user?.role === "manager" ? (
-                        <p>{isManagerLoading ? "Loading... Please Wait!" : "Remove From Manager"}</p>
+                        <p>{isManagerLoading ? "Loading... Please Wait!" : "Remove Manager"}</p>
                       ) : (
                         <p>{isManagerLoading ? "Loading... Please Wait!" : "Make Manager"}</p>
                       )}
@@ -190,7 +200,7 @@ const AllUsers = () => {
                       }
                     >
                       {user?.role === "admin" ? (
-                        <p>{isAdminLoading ? "Loading... Please Wait!" : "Remove From Admin"}</p>
+                        <p>{isAdminLoading ? "Loading... Please Wait!" : "Remove Admin"}</p>
                       ) : (
                         <p>{isAdminLoading ? "Loading... Please Wait!" : "Make Admin"}</p>
                       )}
