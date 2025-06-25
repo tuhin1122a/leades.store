@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { FcOk } from "react-icons/fc";
 import { CiGift } from "react-icons/ci";
+import { Helmet } from "react-helmet-async";
 
 // Add this function outside the component to calculate discounted percentage
 const calculateDiscountPercentage = (originalPrice, offerPrice) => {
@@ -195,8 +196,31 @@ const ProductDetailsCard = () => {
     );
   }
 
+  const productLink = `https://www.ladiess.store/product-details/${product?._id}`;
+
   return (
     <div>
+      <Helmet>
+        <title>Ladiess Bag | {product?.name}</title>
+        <link rel="canonical" href={productLink} />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+        <meta name="robots" content="index, follow" />
+        <meta name="description" content={product?.description || "N/A"} />
+
+        {/* Open Graph (OG) Tags */}
+        <meta property="og:title" content={product?.name} />
+        <meta property="og:description" content={product?.description || "N/A"} />
+        <meta property="og:image" content={product?.images?.[0] || "https://example.com/default-image.jpg"} />
+        <meta property="og:url" content={productLink} />
+
+        {/* Twitter Cards */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={product?.name} />
+        <meta name="twitter:description" content={product?.description || "N/A"} />
+        <meta name="twitter:image" content={product?.images?.[0] || "https://example.com/default-image.jpg"} />
+      </Helmet>
+
       <div className="bg-white text-slate-800 dark:bg-[#0F1824] dark:text-slate-50">
         <div className="lg:w-[1200px] mx-auto py-2.5 md:py-3.5 lg:py-5 px-2.5 md:px-3.5 lg:px-0">
           <div className="grid grid-cols-12 gap-5 md:gap-7 lg:gap-10">

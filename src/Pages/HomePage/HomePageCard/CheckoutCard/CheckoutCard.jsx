@@ -62,9 +62,9 @@ const CheckoutCard = () => {
 
     // Set delivery charge based on the selected delivery area
     if (value === "HOME DELIVERY") {
-      deliveryCharge = 2.0;
+      deliveryCharge = 2;
     } else if (value === "OFFICE DELIVERY") {
-      deliveryCharge = 1.0;
+      deliveryCharge = 1;
     }
 
     // Update delivery charge in customerData with 2 decimal places
@@ -349,13 +349,13 @@ const CheckoutCard = () => {
                           <input
                             className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
-                            value="2.00"
+                            value="2"
                             name="deliveryArea"
                             checked={customerData?.deliveryArea === "HOME DELIVERY"}
                             onChange={() => handleDeliveryAreaChange("HOME DELIVERY")}
                           />
                           <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
-                            HOME DELIVERY (OMR 2.00)
+                            HOME DELIVERY (OMR 2)
                           </label>
                         </div>
 
@@ -363,13 +363,13 @@ const CheckoutCard = () => {
                           <input
                             className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
-                            value="1.00"
+                            value="1"
                             name="deliveryArea"
                             checked={customerData?.deliveryArea === "OFFICE DELIVERY"}
                             onChange={() => handleDeliveryAreaChange("OFFICE DELIVERY")}
                           />
                           <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
-                            OFFICE DELIVERY (OMR 1.00)
+                            OFFICE DELIVERY (OMR 1)
                           </label>
                         </div>
                       </div>
