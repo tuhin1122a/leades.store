@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import { AuthContext } from "../../../../Providers/AuthProvider/AuthProvider";
 import { FaMinus, FaPlus } from "react-icons/fa";
 import useWebsite from "../../../../Hooks/useWebsite";
+import emailjs from "@emailjs/browser";
 
 const CheckoutCard = () => {
   const navigate = useNavigate();
@@ -197,6 +198,21 @@ const CheckoutCard = () => {
           return response.json();
         })
         .then((data) => {
+          // Emailjs Code START
+          emailjs
+            .send("service_k8z6nus", "template_119tnm9", orderInfo, {
+              publicKey: "6-nqsfaJfvkvx0Fg9",
+            })
+            .then(
+              () => {
+                console.log("SUCCESS!");
+              },
+              (error) => {
+                console.log(error);
+                console.log("FAILED...", error.text);
+              }
+            );
+          // Emailjs Code END
           if (data.insertedId) {
             navigate("/order-success");
           }
