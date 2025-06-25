@@ -13,7 +13,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap");
 
 /* Google Font Family link url:------- Prata */
-@import url('https://fonts.googleapis.com/css2?family=Prata&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Prata&display=swap");
 
 /* Swiper slider classes */
 .swiper {
@@ -37,4 +37,22 @@
   /* width: 100%; */
   /* height: 100%; */
   object-fit: cover;
+}
+
+/* global.css বা আলোচ্য কম্পোনেন্টের স্টাইল ফাইলে */
+.swal2-confirm {
+  background-color: #3085d6 !important; /* বেস রঙ */
+  color: #fff !important;
+  border: none !important;
+}
+
+.swal2-cancel {
+  background-color: #ff0000 !important; /* বেস রঙ */
+  color: #fff !important;
+  border: none !important;
+}
+
+.swal2-confirm:hover,
+.swal2-cancel:hover {
+  background-color: #c1a868 !important; /* হোভার রঙ */
 }

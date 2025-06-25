@@ -31,8 +31,6 @@ const PendingOrders = () => {
     fetchOrders();
   }, []);
 
-  console.log(orders);
-
   const handleConfirmed = (id) => {
     Swal.fire({
       title: "Are you sure?",

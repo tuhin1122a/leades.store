@@ -12,7 +12,7 @@ const useManager = () => {
 
     queryFn: async () => {
       const res = await axiosSecure.get(`/manager/${user?.email}`);
-      console.log("is manager response", res);
+      // console.log("is manager response", res);
       return res.data.manager;
     },
   });
