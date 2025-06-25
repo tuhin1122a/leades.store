@@ -12,11 +12,17 @@ const UpdateWebsite = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
+  console.log(websiteData);
+
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      paymentMethods: websiteData?.paymentMethods || [],
+    },
+  });
 
   const onSubmit = async (data) => {
     setIsLoading(true);
@@ -236,6 +242,46 @@ const UpdateWebsite = () => {
 
           <p className="text-red-500 font-primary text-base font-medium mt-2">
             {errors?.bankMobile && <span>Please enter the bank’s mobile number</span>}
+          </p>
+        </div>
+
+        {/* -------- Payment Method (checkbox) -------- */}
+        <div className="relative col-span-12">
+          <label className="block mb-2.5 text-base font-primary font-medium text-black dark:text-white">
+            Choose Payment Method
+          </label>
+
+          <div className="flex flex-wrap gap-6">
+            {/* Online Payment */}
+            <label className="inline-flex items-center gap-2 text-base font-primary font-medium text-black dark:text-white">
+              <input
+                type="checkbox"
+                value="Online Payment"
+                {...register("paymentMethods", {
+                  validate: (v) => v.length > 0 || "Please choose at least one payment method",
+                })}
+                className="bg-gray-100 dark:bg-gray-800 text-light dark:text-dark border border-gray-300 dark:border-gray-600 rounded w-8 h-8 hover:cursor-pointer"
+              />
+              Online&nbsp;Payment
+            </label>
+
+            {/* Cash on Delivery */}
+            <label className="inline-flex items-center gap-2 text-base font-primary font-medium text-black dark:text-white">
+              <input
+                type="checkbox"
+                value="Cash On Delivery"
+                {...register("paymentMethods", {
+                  validate: (v) => v.length > 0 || "Please choose at least one payment method",
+                })}
+                className="bg-gray-100 dark:bg-gray-800 text-light dark:text-dark border border-gray-300 dark:border-gray-600 rounded w-8 h-8 hover:cursor-pointer"
+              />
+              Cash&nbsp;On&nbsp;Delivery
+            </label>
+          </div>
+
+          {/* Validation message */}
+          <p className="text-red-500 font-primary text-base font-medium mt-2">
+            {errors?.paymentMethods && <span>{errors.paymentMethods.message}</span>}
           </p>
         </div>
 

@@ -108,7 +108,7 @@ const MyCancellations = () => {
                 <td className="px-4 py-2 text-center">{order?.customerData?.name}</td>
                 <td className="px-4 py-2 text-center">{order?.customerData?.mobileNumber}</td>
                 <td className="px-4 py-2 text-center">{order?.orderStatus}</td>
-                <td className="px-4 py-2 text-center">{order?.customerData?.paymentSystem}</td>
+                <td className="px-4 py-2 text-center">{order?.customerData?.paymentMethod}</td>
                 <td className="px-4 py-2 text-center w-1/12">
                   <div className="flex flex-col gap-2">
                     <Link

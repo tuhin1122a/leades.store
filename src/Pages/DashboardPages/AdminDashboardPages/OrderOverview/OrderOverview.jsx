@@ -86,7 +86,7 @@ const OrderOverview = () => {
               <div>
                 <h6 className="mb-1">{order?.customerData?.name}</h6>
                 <p className="mb-1 text-slate-500 dark:text-zink-200">{order?.customerData?.deliveryArea}</p>
-                <p className="text-slate-500 dark:text-zink-200">{order?.customerData?.paymentSystem}</p>
+                <p className="text-slate-500 dark:text-zink-200">{order?.customerData?.paymentMethod}</p>
               </div>
             </div>
           </div>
@@ -170,7 +170,6 @@ const OrderOverview = () => {
             </div>
             {isAdmin ? (
               <>
-                {console.log(order)}
                 <div className="flex justify-center items-center gap-3 shrink-0">
                   <div className="shrink-0">
                     <Link
@@ -265,7 +264,7 @@ const OrderOverview = () => {
       </div>
 
       {/* Payment Proof */}
-      {order?.customerData?.paymentSystem === "Online Payment" && (
+      {order?.customerData?.paymentMethod === "Online Payment" && (
         <div className="bg-white dark:bg-[#132337] rounded-md mt-5 p-5">
           <div className="flex items-center gap-3 mb-4">
             <h6 className="text-15 grow">Payment Proof</h6>

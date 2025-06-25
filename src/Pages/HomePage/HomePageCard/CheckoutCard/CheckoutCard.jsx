@@ -27,7 +27,7 @@ const CheckoutCard = () => {
     address: "",
     comment: "",
     deliveryArea: "",
-    paymentSystem: "",
+    paymentMethod: "",
     deliveryCharge: 0.0,
   });
 
@@ -74,10 +74,10 @@ const CheckoutCard = () => {
     }));
   };
 
-  const handlePaymentSystemChange = (value) => {
+  const handlePaymentMethodChange = (value) => {
     setCustomerData((prevData) => ({
       ...prevData,
-      paymentSystem: value,
+      paymentMethod: value,
     }));
   };
 
@@ -165,7 +165,7 @@ const CheckoutCard = () => {
         paymentProof = await uploadImageToImgBB(image);
       }
 
-      if (customerData?.paymentSystem === "Online Payment" && !paymentProof) {
+      if (customerData?.paymentMethod === "Online Payment" && !paymentProof) {
         setShowPaymentProofWaring("Please Enter Your Payment Proof!");
         return;
       }
@@ -377,40 +377,46 @@ const CheckoutCard = () => {
 
                     <div>
                       <label className="font-medium text-slate-900 dark:text-slate-200 text-sm font-primary">
-                        Payment System
+                        Payment Method
                       </label>
                       <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3">
-                        <div className="flex items-center text-sm sm ">
-                          <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
-                            type="radio"
-                            value="Cash On Delivery"
-                            name="paymentSystem"
-                            checked={customerData?.paymentSystem === "Cash On Delivery"}
-                            onChange={() => handlePaymentSystemChange("Cash On Delivery")}
-                          />
-                          <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
-                            Cash On Delivery (COD)
-                          </label>
-                        </div>
+                        {/* Online Payment */}
+                        {websiteData?.paymentMethods.includes("Online Payment") && (
+                          <div className="flex items-center text-sm sm ">
+                            <input
+                              type="radio"
+                              value="Online Payment"
+                              name="paymentMethod"
+                              checked={customerData?.paymentMethod === "Online Payment"}
+                              onChange={() => handlePaymentMethodChange("Online Payment")}
+                              className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            />
+                            <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
+                              Online Payment ({websiteData?.bankName})
+                            </label>
+                          </div>
+                        )}
 
-                        <div className="flex items-center text-sm sm ">
-                          <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
-                            type="radio"
-                            value="Online Payment"
-                            name="paymentSystem"
-                            checked={customerData?.paymentSystem === "Online Payment"}
-                            onChange={() => handlePaymentSystemChange("Online Payment")}
-                          />
-                          <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
-                            Online Payment ({websiteData?.bankName})
-                          </label>
-                        </div>
+                        {/* Cash On Delivery  */}
+                        {websiteData?.paymentMethods.includes("Cash On Delivery") && (
+                          <div className="flex items-center text-sm sm ">
+                            <input
+                              type="radio"
+                              value="Cash On Delivery"
+                              name="paymentMethod"
+                              checked={customerData?.paymentMethod === "Cash On Delivery"}
+                              onChange={() => handlePaymentMethodChange("Cash On Delivery")}
+                              className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            />
+                            <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
+                              Cash On Delivery (COD)
+                            </label>
+                          </div>
+                        )}
                       </div>
                     </div>
 
-                    {customerData?.paymentSystem === "Online Payment" && websiteData && (
+                    {customerData?.paymentMethod === "Online Payment" && websiteData && (
                       <div className="mt-4">
                         <h3 className="text-lg font-semibold mb-3 text-green-500">Online Payment Instructions</h3>
 
@@ -475,7 +481,7 @@ const CheckoutCard = () => {
 
               <div>
                 {myCartProducts?.map((product) => (
-                  <div key={product?._id} className="rounded-lg p-3 flex items-center">
+                  <div key={product?.id} className="rounded-lg p-3 flex items-center">
                     <div className="flex-shrink-0 w-20 lg:w-24">
                       <img src={product?.imageUrl} alt={product?.name} className="w-full h-auto rounded-md" />
                     </div>
