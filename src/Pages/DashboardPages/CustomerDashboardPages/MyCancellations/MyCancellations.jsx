@@ -121,7 +121,7 @@ const MyCancellations = () => {
                     <button
                       onClick={() => handleConfirmed(order?._id)}
                       disabled={isLoading}
-                      className="bg-green-500 hover:bg-[#0DA487] text-white font-semibold text-sm py-1 px-2 rounded"
+                      className="bg-[#C1A868] hover:bg-[#D4C294] text-white font-semibold text-sm py-1 px-2 rounded"
                     >
                       Confirm Order
                     </button>

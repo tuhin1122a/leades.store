@@ -176,7 +176,7 @@ const NavBar = () => {
 
   return (
     <div className={`sticky top-0 w-full z-[1000]`}>
-      <div className="bg-[#0DA487] dark:bg-[#132337] text-slate-50">
+      <div className="bg-[#C1A868] dark:bg-[#132337] text-slate-50">
         <div className="w-full lg:w-[1200px] mx-auto">
           <div className="relative z-10">
             <div className="container mx-auto">
@@ -286,7 +286,7 @@ const NavBar = () => {
                       className="w-10 h-10 sm:w-12 sm:h-12 rounded-full dark:text-slate-50 hover:bg-slate-800 dark:hover:text-slate-800 dark:hover:bg-slate-50 focus:outline-none flex items-center justify-center transition-colors duration-300"
                       type="button"
                     >
-                      <div className="w-3.5 h-3.5 flex items-center justify-center bg-[#0DA487]-500 absolute top-1.5 right-1.5 rounded-full text-[10px] leading-none text-white font-medium">
+                      <div className="w-3.5 h-3.5 flex items-center justify-center bg-[#C1A868]-500 absolute top-1.5 right-1.5 rounded-full text-[10px] leading-none text-white font-medium">
                         <span className="mt-[1px] bg-blue-500 p-1 rounded-full">{cart.length}</span>
                       </div>
                       <IoCartOutline className="w-6 h-6" />
@@ -305,13 +305,13 @@ const NavBar = () => {
                       </div>
                       <ul
                         tabIndex={0}
-                        className="dropdown-content bg-[#0DA487] dark:bg-slate-900 z-[1] grid grid-cols-1 gap-3 p-3 shadow rounded-md w-52"
+                        className="dropdown-content bg-[#C1A868] dark:bg-slate-900 z-[1] grid grid-cols-1 gap-3 p-3 shadow rounded-md w-52"
                       >
                         <li>
                           {user ? (
                             <>
                               <Link to="/dashboard">
-                                <button className="w-full py-2 px-3 rounded-md text-start bg-teal-700 dark:bg-slate-800 text-sm">
+                                <button className="w-full py-2 px-3 rounded-md text-start bg-[#D4C294] dark:bg-slate-800 text-sm">
                                   Dashboard
                                 </button>
                               </Link>
@@ -324,7 +324,7 @@ const NavBar = () => {
                           {user ? (
                             <>
                               <button
-                                className="w-full py-2 px-3 rounded-md text-start bg-teal-700 dark:bg-slate-800 text-sm"
+                                className="w-full py-2 px-3 rounded-md text-start bg-[#D4C294] dark:bg-slate-800 text-sm"
                                 onClick={handleLogout}
                               >
                                 Logout
@@ -333,7 +333,7 @@ const NavBar = () => {
                           ) : (
                             <>
                               <Link to="authentication/register">
-                                <button className="w-full py-2 px-3 rounded-md text-start bg-teal-700 dark:bg-slate-800 text-sm">
+                                <button className="w-full py-2 px-3 rounded-md text-start bg-[#D4C294] dark:bg-slate-800 text-sm">
                                   Register / Login
                                 </button>
                               </Link>
@@ -343,7 +343,7 @@ const NavBar = () => {
                         <li>
                           <button
                             onClick={toggleTheme}
-                            className="w-full py-2 px-3 rounded-md text-start dark:bg-slate-800 bg-teal-700 text-sm text-slate-50 dark:text-slate-50 font-secondary"
+                            className="w-full py-2 px-3 rounded-md text-start dark:bg-slate-800 bg-[#D4C294] text-sm text-slate-50 dark:text-slate-50 font-secondary"
                           >
                             {theme === "dark" ? (
                               <>

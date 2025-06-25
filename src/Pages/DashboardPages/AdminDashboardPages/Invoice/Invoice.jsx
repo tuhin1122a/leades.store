@@ -27,7 +27,7 @@ const Invoice = () => {
             <h1 className="font-prata text-2xl font-bold">Ladiess Bag</h1>
           </div>
           <div>
-            <h4 className="font-semibold text-3xl mb-0 text-[#0DA487]">Invoice</h4>
+            <h4 className="font-semibold text-3xl mb-0 text-[#C1A868]">Invoice</h4>
           </div>
         </div>
         <hr className="my-4 border-b-1 border-slate-400" />
@@ -72,19 +72,19 @@ const Invoice = () => {
           <table className="w-full mt-4">
             <thead>
               <tr>
-                <th className="bg-[#0DA487] border border-[#0DA487] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
+                <th className="bg-[#C1A868] border border-[#C1A868] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
                   No
                 </th>
-                <th className="bg-[#0DA487] border border-[#0DA487] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
+                <th className="bg-[#C1A868] border border-[#C1A868] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
                   Name
                 </th>
-                <th className="bg-[#0DA487] border border-[#0DA487] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
+                <th className="bg-[#C1A868] border border-[#C1A868] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
                   Rate
                 </th>
-                <th className="bg-[#0DA487] border border-[#0DA487] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
+                <th className="bg-[#C1A868] border border-[#C1A868] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
                   QTY
                 </th>
-                <th className="bg-[#0DA487] border border-[#0DA487] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
+                <th className="bg-[#C1A868] border border-[#C1A868] text-slate-50 text-left px-4 py-2 font-semibold text-lg">
                   Amount
                 </th>
               </tr>
@@ -135,7 +135,7 @@ const Invoice = () => {
         <div>
           <ReactToPrint
             trigger={() => (
-              <button className="relative h-auto inline-flex items-center justify-center rounded-full transition-colors text-sm sm:text-base font-medium py-3 px-4 sm:py-3.5 sm:px-6 disabled:bg-opacity-90 bg-[#0DA487] text-slate-50 hover:bg-slate-100 hover:text-slate-800 dark:bg-[#132337]  dark:text-slate-50 dark:hover:bg-slate-900 shadow-xl flex-1 flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0">
+              <button className="relative h-auto inline-flex items-center justify-center rounded-full transition-colors text-sm sm:text-base font-medium py-3 px-4 sm:py-3.5 sm:px-6 disabled:bg-opacity-90 bg-[#C1A868] text-slate-50 hover:bg-slate-100 hover:text-slate-800 dark:bg-[#132337]  dark:text-slate-50 dark:hover:bg-slate-900 shadow-xl flex-1 flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0">
                 <MdLocalPrintshop className="w-6 h-6"></MdLocalPrintshop>
                 <span className="ml-3">Print Invoice</span>
               </button>

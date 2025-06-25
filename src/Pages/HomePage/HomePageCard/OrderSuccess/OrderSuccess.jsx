@@ -6,7 +6,7 @@ const OrderSuccess = () => {
       <div className="max-w-lg text-center bg-gray-100 dark:bg-gray-800 p-8 rounded-2xl shadow-lg">
         <div className="flex justify-center mb-4">
           <svg
-            className="w-16 h-16 text-[#0DA487]"
+            className="w-16 h-16 text-[#C1A868]"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -25,7 +25,7 @@ const OrderSuccess = () => {
           Your Order Successfully Done. You will get your order within 1-2 Business Days.
         </p>
         <p className="text-gray-600 dark:text-gray-400 mb-6">We will call to confirm before preparing for delivery.</p>
-        <Link to="/" className="bg-[#0DA487] hover:bg-teal-600 text-white px-5 py-2 rounded-lg transition">
+        <Link to="/" className="bg-[#C1A868] hover:bg-teal-600 text-white px-5 py-2 rounded-lg transition">
           Go To Home
         </Link>
       </div>

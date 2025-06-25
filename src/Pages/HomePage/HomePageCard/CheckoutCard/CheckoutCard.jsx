@@ -269,7 +269,7 @@ const CheckoutCard = () => {
                     </div>
                     <Link
                       to={`/product-details/${productData?.[0]?.id}`}
-                      className="px-2.5 lg:px-5 py-1 lg:py-2 bg-slate-50 hover:bg-[#0DA487] hover:text-white dark:bg-slate-800 dark:hover:bg-[#0DA487] dark:hover:text-white sm:ml-auto text-sm font-medium rounded transition-colors duration-300"
+                      className="px-2.5 lg:px-5 py-1 lg:py-2 bg-slate-50 hover:bg-[#C1A868] hover:text-white dark:bg-slate-800 dark:hover:bg-[#C1A868] dark:hover:text-white sm:ml-auto text-sm font-medium rounded transition-colors duration-300"
                     >
                       Change
                     </Link>
@@ -282,7 +282,7 @@ const CheckoutCard = () => {
                           name="name"
                           value={customerData.name}
                           onChange={handleChange}
-                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#C1A868] font-secondary"
                           type="text"
                           placeholder="Write Your Name"
                         />
@@ -293,7 +293,7 @@ const CheckoutCard = () => {
                           name="mobileNumber"
                           value={customerData.mobileNumber}
                           onChange={handleChange}
-                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#C1A868] font-secondary"
                           type="number"
                           placeholder="Your Phone Number"
                         />
@@ -306,7 +306,7 @@ const CheckoutCard = () => {
                         name="address"
                         value={customerData.address}
                         onChange={handleChange}
-                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#C1A868] font-secondary"
                         type="text"
                         placeholder="Enter Your Full Address"
                       />
@@ -318,7 +318,7 @@ const CheckoutCard = () => {
                         name="comment"
                         value={customerData.comment}
                         onChange={handleChange}
-                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#C1A868] font-secondary"
                         type="textarea"
                         placeholder="Comments..."
                       />
@@ -331,7 +331,7 @@ const CheckoutCard = () => {
                       <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3">
                         <div className="flex items-center text-sm sm ">
                           <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
                             value="2.00"
                             name="deliveryArea"
@@ -345,7 +345,7 @@ const CheckoutCard = () => {
 
                         <div className="flex items-center text-sm sm ">
                           <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
                             value="1.00"
                             name="deliveryArea"
@@ -366,7 +366,7 @@ const CheckoutCard = () => {
                       <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3">
                         <div className="flex items-center text-sm sm ">
                           <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
                             value="Cash On Delivery"
                             name="paymentSystem"
@@ -380,7 +380,7 @@ const CheckoutCard = () => {
 
                         <div className="flex items-center text-sm sm ">
                           <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#C1A868]-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
                             value="Online Payment"
                             name="paymentSystem"
@@ -416,7 +416,7 @@ const CheckoutCard = () => {
                         <p className="mt-4 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
                           Please transfer{" "}
                           {customerData?.deliveryCharge ? (
-                            <span className="text-[#0DA487] font-bold">{customerData?.deliveryCharge} OMR</span>
+                            <span className="text-[#C1A868] font-bold">{customerData?.deliveryCharge} OMR</span>
                           ) : (
                             "the required amount"
                           )}{" "}
@@ -581,7 +581,7 @@ const CheckoutCard = () => {
                     className={`relative h-12 w-full inline-flex items-center justify-center rounded-md transition-colors text-sm sm:text-base font-medium py-3 px-4 sm:py-3.5 sm:px-6 ${
                       disableConfirmButton
                         ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                        : "bg-[#0DA487] text-slate-50 hover:bg-slate-100 hover:text-slate-800 dark:bg-[#0DA487] dark:text-slate-50 shadow-xl"
+                        : "bg-[#C1A868] text-slate-50 hover:bg-slate-100 hover:text-slate-800 dark:bg-[#C1A868] dark:text-slate-50 shadow-xl"
                     } flex-1 flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0`}
                   >
                     {isLoading ? "Please Wait..." : "Confirm Order"}

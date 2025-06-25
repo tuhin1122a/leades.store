@@ -23,7 +23,7 @@ const PopularCategory = () => {
         {/* BAGS COLLECTIONS */}
         <Link
           to={`/category/product-category/BAGS COLLECTIONS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={bags} alt="Bags" className="w-[80px] h-[80px] object-contain" />
@@ -34,7 +34,7 @@ const PopularCategory = () => {
         {/* SHOES COLLECTIONS */}
         <Link
           to={`/category/product-category/SHOES COLLECTIONS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={shoes} alt="Shoes" className="w-[80px] h-[80px] object-contain" />
@@ -45,7 +45,7 @@ const PopularCategory = () => {
         {/* WALLET & CARDHOLDERS */}
         <Link
           to={`/category/product-category/WALLET & CARDHOLDERS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={wallet} alt="Wallet" className="w-[80px] h-[80px] object-contain" />
@@ -56,7 +56,7 @@ const PopularCategory = () => {
         {/* LUGGAGE COLLECTIONS */}
         <Link
           to={`/category/product-category/LUGGAGE COLLECTIONS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={luggage} alt="Luggage" className="w-[80px] h-[80px] object-contain" />
@@ -67,7 +67,7 @@ const PopularCategory = () => {
         {/* WATCH COLLECTIONS */}
         <Link
           to={`/category/product-category/WATCH COLLECTIONS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={watch} alt="Watch" className="w-[80px] h-[80px] object-contain" />
@@ -78,7 +78,7 @@ const PopularCategory = () => {
         {/* CLOTHES COLLECTIONS */}
         <Link
           to={`/category/product-category/CLOTHES COLLECTIONS`}
-          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#0DA487] dark:bg-[#132337] dark:hover:bg-[#0DA487] group border-2 border-[#0DA487] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
+          className="py-5 md:py-7 flex flex-col justify-center items-center bg-slate-50 hover:bg-[#C1A868] dark:bg-[#132337] dark:hover:bg-[#C1A868] group border-2 border-[#C1A868] dark:border-slate-700 rounded-md transition duration-300 ease-in-out hover:text-slate-50"
         >
           <div className="w-20 h-20 mb-2">
             <img src={clothes} alt="Clothes" className="w-[80px] h-[80px] object-contain" />

@@ -191,7 +191,7 @@ const CartPage = () => {
               </div>
 
               <Link to="/product-checkout" state={{ data: selectedProductsDetails }}>
-                <button className="w-full mt-3 py-2 text-lg rounded-md border bg-[#0DA487] text-white hover:bg-opacity-90 transition-colors">
+                <button className="w-full mt-3 py-2 text-lg rounded-md border bg-[#C1A868] text-white hover:bg-opacity-90 transition-colors">
                   Proceed To Checkout
                 </button>
               </Link>

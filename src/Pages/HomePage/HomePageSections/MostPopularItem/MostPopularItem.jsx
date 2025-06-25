@@ -87,7 +87,7 @@ const MostPopularItem = () => {
                     className={`block !leading-none font-medium whitespace-nowrap px-5 py-2.5 text-sm sm:text-base sm:px-6 sm:py-3 capitalize rounded-full
                     ${
                       selectedCategory === category
-                        ? "bg-[#0DA487] text-slate-100 dark:bg-slate-100 dark:text-slate-800"
+                        ? "bg-[#C1A868] text-slate-100 dark:bg-slate-100 dark:text-slate-800"
                         : "text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-50 dark:hover:bg-slate-800"
                     }
                     focus:outline-none`}
@@ -117,7 +117,7 @@ const MostPopularItem = () => {
       <div className="flex justify-center items-center">
         {mostPopularProducts?.length > 10 && (
           <button
-            className={`relative h-auto inline-flex items-center justify-center rounded-full transition-colors text-sm sm:text-base font-medium py-3 px-4 sm:py-3.5 sm:px-6 disabled:bg-opacity-90 bg-[#0DA487] text-slate-50 hover:bg-slate-200 hover:text-slate-800 dark:bg-slate-800 dark:text-slate-50 dark:hover:bg-slate-50 dark:hover:text-slate-800 shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0 mt-5 md:mt-8 lg:mt-10`}
+            className={`relative h-auto inline-flex items-center justify-center rounded-full transition-colors text-sm sm:text-base font-medium py-3 px-4 sm:py-3.5 sm:px-6 disabled:bg-opacity-90 bg-[#C1A868] text-slate-50 hover:bg-slate-200 hover:text-slate-800 dark:bg-slate-800 dark:text-slate-50 dark:hover:bg-slate-50 dark:hover:text-slate-800 shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0 mt-5 md:mt-8 lg:mt-10`}
             onClick={visibleCount >= mostPopularProducts?.length ? handleShowLessClick : handleShowMoreClick}
           >
             {visibleCount >= mostPopularProducts?.length ? "Show Less" : "Show Me More"}
