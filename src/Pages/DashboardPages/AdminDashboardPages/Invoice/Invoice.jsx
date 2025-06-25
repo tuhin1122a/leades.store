@@ -41,7 +41,7 @@ const Invoice = () => {
           </div>
           <div>
             <h4 className="text-sm mb-0">
-              <span className="font-semibold text-lg">Order ID: </span> #{data?._id}
+              <span className="font-semibold text-lg">Order ID: </span> #{data?.orderId}
             </h4>
           </div>
         </div>

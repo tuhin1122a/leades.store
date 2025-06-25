@@ -90,16 +90,17 @@ const MyCancellations = () => {
               <th className="px-4 py-2 text-center">Order ID</th>
               <th className="px-4 py-2 text-center">Order Date</th>
               <th className="px-4 py-2 text-center">Amount</th>
-              <th className="px-4 py-2 text-center">Customer Name</th>
-              <th className="px-4 py-2 text-center">Customer Number</th>
-              <th className="px-4 py-2 text-center">Order Status</th>
+              <th className="px-4 py-2 text-center">Customer</th>
+              <th className="px-4 py-2 text-center">Number</th>
+              <th className="px-4 py-2 text-center">Status</th>
+              <th className="px-4 py-2 text-center">Payment</th>
               <th className="px-4 py-2 text-center">Actions</th>
             </tr>
           </thead>
           <tbody className="bg-white dark:bg-[#132337] text-slate-800 dark:text-slate-50 text-base">
             {orders.map((order) => (
               <tr key={order?._id} className="border-t border-slate-400">
-                <td className="px-4 py-2 text-center text-blue-500 hover:underline">#{order?._id}</td>
+                <td className="px-4 py-2 text-center text-blue-500 hover:underline">#{order?.orderId}</td>
                 <td className="px-4 py-2 text-center">
                   {order?.date} <br /> {order?.time}
                 </td>
@@ -107,6 +108,7 @@ const MyCancellations = () => {
                 <td className="px-4 py-2 text-center">{order?.customerData?.name}</td>
                 <td className="px-4 py-2 text-center">{order?.customerData?.mobileNumber}</td>
                 <td className="px-4 py-2 text-center">{order?.orderStatus}</td>
+                <td className="px-4 py-2 text-center">{order?.customerData?.paymentSystem}</td>
                 <td className="px-4 py-2 text-center w-1/12">
                   <div className="flex flex-col gap-2">
                     <Link

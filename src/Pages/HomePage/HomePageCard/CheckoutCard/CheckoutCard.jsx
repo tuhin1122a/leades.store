@@ -150,6 +150,10 @@ const CheckoutCard = () => {
     }
   };
 
+  const orderId = () => {
+    return Math.floor(100_000 + Math.random() * 900_000); // 100 000 – 999 999
+  };
+
   const handleSaveAndConfirmOrder = async () => {
     setIsLoading(true);
 
@@ -166,6 +170,7 @@ const CheckoutCard = () => {
       }
 
       const orderInfo = {
+        orderId: orderId(),
         date: formattedDate,
         placedAt: new Date(),
         time: formattedTime,

@@ -85,9 +85,7 @@ const OrderOverview = () => {
               </div>
               <div>
                 <h6 className="mb-1">{order?.customerData?.name}</h6>
-                <p className="mb-1 text-slate-500 dark:text-zink-200">
-                  {order?.customerData?.addressType} , {order?.customerData?.deliveryArea}
-                </p>
+                <p className="mb-1 text-slate-500 dark:text-zink-200">{order?.customerData?.deliveryArea}</p>
                 <p className="text-slate-500 dark:text-zink-200">{order?.customerData?.paymentSystem}</p>
               </div>
             </div>
@@ -123,8 +121,7 @@ const OrderOverview = () => {
             <div className="flex items-center justify-center mx-auto rounded-full size-14 bg-[#1A365D] text-[#1A365D] dark:bg-[#1A365D]">
               <BsQrCode className="w-6 h-6 text-blue-600"></BsQrCode>
             </div>
-            <h5 className="mt-4 mb-2 dark:text-slate-50 text-lg font-secondary font-semibold">#{order?._id}</h5>
-            <p className="uppercase text-slate-500 dark:text-zink-200 text-base">ORDER ID</p>
+            <h5 className="mt-4 mb-2 dark:text-slate-50 text-lg font-secondary font-semibold">#{order?.orderId}</h5>
           </div>
         </div>
 
@@ -267,9 +264,19 @@ const OrderOverview = () => {
         </div>
       </div>
 
+      {/* Payment Proof */}
+      {order?.customerData?.paymentSystem === "Online Payment" && (
+        <div className="bg-white dark:bg-[#132337] rounded-md mt-5 p-5">
+          <div className="flex items-center gap-3 mb-4">
+            <h6 className="text-15 grow">Payment Proof</h6>
+          </div>
+          <img src={order?.paymentProof} alt="Payment Proof" />
+        </div>
+      )}
+
       {/* Customer Comments */}
-      <div className="bg-white dark:bg-[#132337] rounded-md mt-5">
-        <div className="p-5">
+      {order?.customerData?.comment && (
+        <div className="bg-white dark:bg-[#132337] rounded-md mt-5 p-5">
           <div className="flex items-center gap-3 mb-4">
             <h6 className="text-15 grow">Customer Comment</h6>
           </div>
@@ -283,7 +290,7 @@ const OrderOverview = () => {
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
