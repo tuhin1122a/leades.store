@@ -5,14 +5,19 @@ import { useContext, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../../../../Providers/AuthProvider/AuthProvider";
 import { FaMinus, FaPlus } from "react-icons/fa";
+import useWebsite from "../../../../Hooks/useWebsite";
 
 const CheckoutCard = () => {
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const location = useLocation();
   const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const [showPaymentProofWaring, setShowPaymentProofWaring] = useState("");
+  const [image, setImage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
   const productData = location?.state?.data;
   const [myCartProducts, setMyCartProducts] = useState(productData);
+  const { websiteData, isWebsiteDataLoading } = useWebsite();
 
   const [customerData, setCustomerData] = useState({
     name: "",
@@ -20,9 +25,8 @@ const CheckoutCard = () => {
     mobileNumber: "",
     address: "",
     comment: "",
-    addressType: "Home",
     deliveryArea: "",
-    paymentSystem: "Cash On Delivery",
+    paymentSystem: "",
     deliveryCharge: 0.0,
   });
 
@@ -128,53 +132,85 @@ const CheckoutCard = () => {
     .toString()
     .padStart(2, "0")} ${meridiem}`;
 
-  const handleSaveAndConfirmOrder = () => {
-    const orderInfo = {
-      date: formattedDate,
-      placedAt: new Date(),
-      time: formattedTime,
-      subTotal: subTotal,
-      total: total,
-      orderStatus: "Pending",
-      products: myCartProducts,
-      customerData: customerData,
-    };
-
-    // Assuming you have the fetch API available in your environment
-    fetch(`${import.meta.env.VITE_SERVER}/postOrder`, {
+  const uploadImageToImgBB = async (imageFile) => {
+    const formData = new FormData();
+    formData.append("image", imageFile);
+    const imgbbResponse = await fetch(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_hosting_api_key}`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(orderInfo),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to save order.");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (data.insertedId) {
-          // Show alert if insertedId exists
-          // Swal.fire({
-          //   icon: "success",
-          //   title: "Order Confirmed!",
-          //   text: "ধন্যবাদ! আপনার অর্ডারটি কনফার্ম হয়েছে। ডেলিভারির জন্য প্রস্তুত করার আগে আমরা ফোন করে নিশ্চিত করবো।",
-          // });
-          navigate("/order-success");
-        }
-      })
-      .catch((error) => {
-        console.error("Error saving order:", error);
+      body: formData,
+    });
+    const imgbbData = await imgbbResponse.json();
+    return imgbbData.data.url;
+  };
 
-        // Error message with SweetAlert
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text: "Failed to save order. Please try again.",
+  const handleFileChange = (e) => {
+    const file = e.target.files[0]; // first (or only) file
+    if (file) {
+      setImage(file);
+    }
+  };
+
+  const handleSaveAndConfirmOrder = async () => {
+    setIsLoading(true);
+
+    try {
+      let paymentProof = "";
+
+      if (image) {
+        paymentProof = await uploadImageToImgBB(image);
+      }
+
+      if (customerData?.paymentSystem === "Online Payment" && !paymentProof) {
+        setShowPaymentProofWaring("Please Enter Your Payment Proof!");
+        return;
+      }
+
+      const orderInfo = {
+        date: formattedDate,
+        placedAt: new Date(),
+        time: formattedTime,
+        subTotal: subTotal,
+        total: total,
+        orderStatus: "Pending",
+        products: myCartProducts,
+        customerData: customerData,
+        paymentProof,
+      };
+
+      // Assuming you have the fetch API available in your environment
+      fetch(`${import.meta.env.VITE_SERVER}/postOrder`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderInfo),
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to save order.");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data.insertedId) {
+            navigate("/order-success");
+          }
+        })
+        .catch((error) => {
+          console.error("Error saving order:", error);
+
+          // Error message with SweetAlert
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "Failed to save order. Please try again.",
+          });
         });
-      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const getSliceLength = () => {
@@ -188,6 +224,14 @@ const CheckoutCard = () => {
       return 30; // Default length for large screens
     }
   };
+
+  if (isWebsiteDataLoading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <span className="loading loading-bars loading-md"></span>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -205,7 +249,7 @@ const CheckoutCard = () => {
           </div>
 
           <div className="grid grid-cols-12">
-            <div className="col-span-12 lg:col-span-7 order-1 border border-slate-200 mb-5 lg:mb-0 lg:me-5 rounded-xl overflow-hidden">
+            <div className="col-span-12 lg:col-span-7 order-1 border border-gray-300 dark:border-gray-700 mb-5 lg:mb-0 lg:me-5 rounded-xl overflow-hidden">
               <div className="scroll-mt-24">
                 <div className=" dark:border-slate-700 rounded-xl ">
                   <div className="p-2.5 lg:p-5 flex flex-row sm:flex-row justify-between items-start">
@@ -225,7 +269,7 @@ const CheckoutCard = () => {
                       Change
                     </Link>
                   </div>
-                  <div className="border-t border-slate-200 dark:border-slate-700 p-2.5 lg:p-5 space-y-2.5 lg:space-y-5 block">
+                  <div className="border-t border-gray-300 dark:border-gray-700  p-2.5 lg:p-5 space-y-2.5 lg:space-y-5 block">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3">
                       <div>
                         <label className="font-medium text-slate-900 dark:text-slate-200 text-sm">الاسم مع القبيلة</label>
@@ -233,7 +277,7 @@ const CheckoutCard = () => {
                           name="name"
                           value={customerData.name}
                           onChange={handleChange}
-                          className="block w-full border border-gray-200 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
                           type="text"
                           placeholder="Write Your Name"
                         />
@@ -244,7 +288,7 @@ const CheckoutCard = () => {
                           name="mobileNumber"
                           value={customerData.mobileNumber}
                           onChange={handleChange}
-                          className="block w-full border border-gray-200 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                          className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
                           type="number"
                           placeholder="Your Phone Number"
                         />
@@ -257,7 +301,7 @@ const CheckoutCard = () => {
                         name="address"
                         value={customerData.address}
                         onChange={handleChange}
-                        className="block w-full border border-gray-200 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
                         type="text"
                         placeholder="Enter Your Full Address"
                       />
@@ -269,7 +313,7 @@ const CheckoutCard = () => {
                         name="comment"
                         value={customerData.comment}
                         onChange={handleChange}
-                        className="block w-full border border-gray-200 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
+                        className="block w-full border border-gray-300 dark:border-gray-700 bg-slate-100 dark:bg-slate-900 disabled:bg-slate-200 dark:disabled:bg-secondary rounded font-normal h-10 px-2.5 lg:px-5 focus:outline-none focus:ring-2 focus:ring-[#0DA487] font-secondary"
                         type="textarea"
                         placeholder="Comments..."
                       />
@@ -311,30 +355,100 @@ const CheckoutCard = () => {
                     </div>
 
                     <div>
-                      <label className="font-medium text-slate-900 dark:text-slate-200 text-sm">Payment system</label>
-                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                      <label className="font-medium text-slate-900 dark:text-slate-200 text-sm font-primary">
+                        Payment System
+                      </label>
+                      <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3">
                         <div className="flex items-center text-sm sm ">
                           <input
-                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-[#0DA487] focus:ring-primary w-6 h-6"
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
                             type="radio"
                             value="Cash On Delivery"
                             name="paymentSystem"
-                            checked={customerData.paymentSystem === "Cash On Delivery"}
+                            checked={customerData?.paymentSystem === "Cash On Delivery"}
                             onChange={() => handlePaymentSystemChange("Cash On Delivery")}
                           />
-                          <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none">
-                            <span className="text-sm font-medium">Cash on delivery (COD)</span>
+                          <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
+                            Cash On Delivery (COD)
+                          </label>
+                        </div>
+
+                        <div className="flex items-center text-sm sm ">
+                          <input
+                            className="focus:ring-action-primary text-primary-500 rounded-full border-slate-400 hover:border-slate-700 bg-transparent dark:border-slate-700 dark:hover:border-slate-500 dark:checked:bg-teal-800-500 focus:ring-primary-500 w-6 h-6 hover:cursor-pointer"
+                            type="radio"
+                            value="Online Payment"
+                            name="paymentSystem"
+                            checked={customerData?.paymentSystem === "Online Payment"}
+                            onChange={() => handlePaymentSystemChange("Online Payment")}
+                          />
+                          <label className="pl-2.5 sm:pl-3 block text-slate-900 dark:text-slate-100 select-none text-sm font-medium font-primary">
+                            Online Payment ({websiteData?.bankName})
                           </label>
                         </div>
                       </div>
                     </div>
+
+                    {customerData?.paymentSystem === "Online Payment" && websiteData && (
+                      <div className="mt-4">
+                        <h3 className="text-lg font-semibold mb-3 text-green-500">Online Payment Instructions</h3>
+
+                        <ul className="list-disc list-inside space-y-1 text-base text-slate-800 dark:text-slate-50 font-primary">
+                          <li>
+                            <span className="font-medium">Bank&nbsp;Name:</span> {websiteData.bankName}
+                          </li>
+                          <li>
+                            <span className="font-medium">Account&nbsp;Holder:</span> {websiteData.accountHolder}
+                          </li>
+                          <li>
+                            <span className="font-medium">Account&nbsp;Number:</span> {websiteData.accountNumber}
+                          </li>
+                          <li>
+                            <span className="font-medium">Bank&nbsp;Mobile&nbsp;No.:</span> {websiteData.bankMobile}
+                          </li>
+                        </ul>
+
+                        <p className="mt-4 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                          Please transfer{" "}
+                          {customerData?.deliveryCharge ? (
+                            <span className="text-[#0DA487] font-bold">{customerData?.deliveryCharge} OMR</span>
+                          ) : (
+                            "the required amount"
+                          )}{" "}
+                          to the account listed above using your
+                          <strong>&nbsp;mobile or internet banking&nbsp;</strong>app. After the transfer is completed, Submit
+                          the payment proof for the <strong>payment confirmation</strong>.
+                        </p>
+
+                        <div className="mt-4">
+                          <label className="font-medium text-slate-900 dark:text-slate-200 text-sm">
+                            Upload Payment Proof
+                          </label>
+                          <input
+                            type="file"
+                            name="image"
+                            accept="image/*" // only images (optional)
+                            onChange={handleFileChange}
+                            className="mt-1 block w-full p-2 border border-gray-300 dark:bg-slate-800 dark:border-gray-600 rounded-md"
+                          />
+
+                          {image && (
+                            <img
+                              src={URL.createObjectURL(image)}
+                              alt="Preview"
+                              className="mt-3 h-32 object-contain rounded"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-5 order-2 border border-slate-200 mt-5 lg:mt-0 lg:ms-5 rounded-xl overflow-hidden">
-              <div className="border-b">
+            <div className="col-span-12 lg:col-span-5 order-2 border border-gray-300 dark:border-gray-700 mt-5 lg:mt-0 lg:ms-5 rounded-xl overflow-hidden">
+              <div className="border-b border-gray-300 dark:border-gray-700">
                 <h3 className="text-lg font-semibold p-6">Order summary</h3>
               </div>
 
@@ -426,7 +540,7 @@ const CheckoutCard = () => {
               </div>
 
               {/* Pricing count part */}
-              <div className="p-3 border-b border-t">
+              <div className="p-3 border-b border-t border-gray-300 dark:border-gray-700">
                 <div>
                   {myCartProducts.length > 0 ? (
                     <div className="py-1 font-bold text-lg flex justify-between items-center font-primary">
@@ -452,7 +566,10 @@ const CheckoutCard = () => {
               </div>
 
               <div className="p-3">
-                <div className="flex flex-col sm:flex-row pt-6 gap-3">
+                {showPaymentProofWaring && (
+                  <p className="font-primary text-yellow-500 text-base">{showPaymentProofWaring} </p>
+                )}
+                <div className="flex flex-col sm:flex-row pt-2.5 gap-3">
                   <button
                     onClick={handleSaveAndConfirmOrder}
                     disabled={disableConfirmButton}
@@ -462,7 +579,7 @@ const CheckoutCard = () => {
                         : "bg-[#0DA487] text-slate-50 hover:bg-slate-100 hover:text-slate-800 dark:bg-[#0DA487] dark:text-slate-50 shadow-xl"
                     } flex-1 flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-6000 dark:focus:ring-offset-0`}
                   >
-                    Confirm Order
+                    {isLoading ? "Please Wait..." : "Confirm Order"}
                   </button>
 
                   <Link
