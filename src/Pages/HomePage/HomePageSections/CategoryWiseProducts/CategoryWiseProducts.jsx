@@ -11,7 +11,9 @@ const CategoryWiseProducts = () => {
   const { isLoading: isProductsLoading, data: products = [] } = useQuery({
     queryKey: ["categoryWiseProducts"],
     queryFn: async () => {
-      const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`);
+      const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`, {
+        params: { productVisibility: "Public" },
+      });
 
       return res?.data && res?.data?.data;
     },

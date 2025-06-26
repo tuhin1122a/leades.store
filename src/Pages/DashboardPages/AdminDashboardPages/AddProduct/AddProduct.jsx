@@ -238,7 +238,7 @@ const AddProduct = () => {
             placeholder="Write product title"
             type="text"
             {...register("name")}
-            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
           />
         </div>
 
@@ -253,7 +253,7 @@ const AddProduct = () => {
             type="text"
             rows="10"
             {...register("description")}
-            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
           />
         </div>
 
@@ -267,14 +267,13 @@ const AddProduct = () => {
             placeholder="Write Product Video Link"
             type="text"
             {...register("videoLink")}
-            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+            className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Product Category */}
-          {/* Product Category */}
-          <div className="w-full mb-4">
+          <div className="w-full">
             <label className="block text-sm font-bold mb-2" htmlFor="category">
               Category
             </label>
@@ -283,7 +282,7 @@ const AddProduct = () => {
               name="category"
               {...register("category")}
               onChange={(e) => handleCategoryChange(e.target.value)}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Category</option>
               {Object.keys(categorySubCategoryMap).map((category) => (
@@ -295,7 +294,7 @@ const AddProduct = () => {
           </div>
 
           {/* Product Sub-Category according to Category */}
-          <div className="w-full mb-4">
+          <div className="w-full">
             <label className="block text-sm font-bold mb-2" htmlFor="subCategory">
               Sub-Category
             </label>
@@ -303,7 +302,7 @@ const AddProduct = () => {
               id="subCategory"
               name="subCategory"
               {...register("subCategory")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Sub-Category</option>
               {subCategories.map((subCategory) => (
@@ -315,7 +314,7 @@ const AddProduct = () => {
           </div>
 
           {/* Product Type */}
-          <div className="w-full mb-4">
+          <div className="w-full">
             <label className="block text-sm font-bold mb-2" htmlFor="productType">
               Product Type
             </label>
@@ -323,7 +322,7 @@ const AddProduct = () => {
               id="productType"
               name="productType"
               {...register("productType")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             >
               <option value="">Select Product Type</option>
               {["New Arrivals", "Most Popular", "Offer"].map((type) => (
@@ -333,11 +332,31 @@ const AddProduct = () => {
               ))}
             </select>
           </div>
+
+          {/* Product Visibility */}
+          <div className="w-full">
+            <label className="block text-sm font-bold mb-2" htmlFor="productVisibility">
+              Product Visibility
+            </label>
+            <select
+              id="productVisibility"
+              name="productVisibility"
+              {...register("productVisibility")}
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
+            >
+              <option value="">Select Product Visibility</option>
+              {["Public", "Hidden"].map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {/* Original price input field */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-10">
-          <div className="w-full lg:mb-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="w-full">
             <label className="block text-sm font-bold mb-2" htmlFor="originalPrice">
               Original Price
             </label>
@@ -348,12 +367,12 @@ const AddProduct = () => {
               type="number"
               min="1"
               {...register("originalPrice")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             />
           </div>
 
           {/* Offer Price input field */}
-          <div className="w-full lg:mb-4">
+          <div className="w-full">
             <label className="block text-sm font-bold mb-2" htmlFor="offerPrice">
               Offer Price
             </label>
@@ -364,7 +383,7 @@ const AddProduct = () => {
               type="number"
               min="1"
               {...register("offerPrice")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -380,15 +399,15 @@ const AddProduct = () => {
               type="number"
               min="1"
               {...register("reviews")}
-              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+              className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
             />
           </div>
         </div>
 
         {/* Images file here */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 mt-5">
           {[...Array(8)].map((_, index) => (
-            <div key={index} className="w-full lg:mb-4">
+            <div key={index} className="w-full">
               <label className="block text-sm font-bold mb-2" htmlFor={`image${index + 1}`}>
                 Image {index + 1} (W & H: 1080px)
               </label>
@@ -397,7 +416,7 @@ const AddProduct = () => {
                 type="file"
                 accept="image/*"
                 onChange={(e) => handleImageInputChange(e, index)}
-                className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border rounded-md focus:outline-none focus:border-blue-500"
+                className="w-full bg-white text-slate-800 dark:bg-[#132337] dark:text-slate-50 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:border-blue-500"
               />
               {images[index] && (
                 <img

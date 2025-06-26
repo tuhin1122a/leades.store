@@ -14,7 +14,7 @@ const OffersProducts = () => {
     queryKey: ["offerProducts"],
     queryFn: async () => {
       const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`, {
-        params: { productType: "Offer" },
+        params: { productType: "Offer", productVisibility: "Public" },
       });
 
       return res?.data?.data || [];

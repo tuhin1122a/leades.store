@@ -17,7 +17,10 @@ const MostPopularItem = () => {
     queryKey: ["mostPopularProducts", selectedCategory],
     queryFn: async () => {
       const res = await axios.get(`${import.meta.env.VITE_SERVER}/products`, {
-        params: { category: selectedCategory === "ALL COLLECTIONS" ? undefined : selectedCategory },
+        params: {
+          productVisibility: "Public",
+          category: selectedCategory === "ALL COLLECTIONS" ? undefined : selectedCategory,
+        },
       });
       return res?.data && res?.data?.data;
     },

@@ -438,7 +438,7 @@ const CheckoutCard = () => {
                         <p className="mt-4 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
                           Please transfer{" "}
                           {customerData?.deliveryCharge ? (
-                            <span className="text-[#C1A868] font-bold">{customerData?.deliveryCharge} OMR</span>
+                            <span className="text-[#C1A868] font-bold">{total.toFixed(3)} OMR</span>
                           ) : (
                             "the required amount"
                           )}{" "}
