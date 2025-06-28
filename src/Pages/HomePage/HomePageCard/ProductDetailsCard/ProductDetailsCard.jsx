@@ -204,16 +204,18 @@ const ProductDetailsCard = () => {
         <title>Ladiess Bag | {product?.name}</title>
         <link rel="shortcut icon" href={product?.images?.[0]}></link>
         <link rel="icon" type="image/jpg" href={product?.images?.[0]} />
+        <link rel="preload" href={product?.images?.[0]} as="image"></link>
+
         <link rel="canonical" href={productLink} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
         <meta name="robots" content="index, follow" />
-        <meta name="description" content={product?.description || "N/A"} />
+        <meta name="description" content={product?.description} />
 
         {/* Open Graph (OG) Tags */}
         <meta property="og:title" content={product?.name} />
-        <meta property="og:description" content={product?.description || "N/A"} />
-        <meta property="og:image" content={product?.images?.[0]} />
+        <meta property="og:description" content={product?.description} />
+        <meta property="og:image:secure_url" content={product?.images?.[0]} />
         <meta property="og:image:type" content="image/jpg" />
         <meta property="og:image:alt" content={product?.name} />
         <meta property="og:image:width" content="1200" />
@@ -223,7 +225,7 @@ const ProductDetailsCard = () => {
         {/* Twitter Cards */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={product?.name} />
-        <meta name="twitter:description" content={product?.description || "N/A"} />
+        <meta name="twitter:description" content={product?.description} />
         <meta name="twitter:image" content={product?.images?.[0]} />
         <meta name="twitter:image:type" content="image/jpg" />
         <meta property="twitter:image:alt" content={product?.name} />
