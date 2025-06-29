@@ -117,6 +117,7 @@ const AllProducts = () => {
               <th className="px-2.5 py-2 text-center">Category</th>
               <th className="px-2.5 py-2 text-center">Sub-Category</th>
               <th className="px-2.5 py-2 text-center">Type</th>
+              <th className="px-2.5 py-2 text-center">Visibility</th>
               <th className="px-2.5 py-2 text-center">Price</th>
               <th className="px-2.5 py-2 text-center">Offer</th>
               <th className="px-2.5 py-2 text-center">Image</th>
@@ -134,6 +135,7 @@ const AllProducts = () => {
                 <td className="px-2.5 py-2 text-center">{product?.category}</td>
                 <td className="px-2.5 py-2 text-center">{product?.subCategory}</td>
                 <td className="px-2.5 py-2 text-center">{product?.productType}</td>
+                <td className="px-2.5 py-2 text-center">{product?.productVisibility}</td>
                 <td className="px-2.5 py-2 text-center">OMR {product?.originalPrice}</td>
                 <td className="px-2.5 py-2 text-center">OMR {product?.offerPrice}</td>
                 <td className="px-2.5 py-2 text-center">

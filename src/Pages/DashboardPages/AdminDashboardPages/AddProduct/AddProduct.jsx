@@ -185,6 +185,7 @@ const AddProduct = () => {
         reviews: data.reviews || "",
         description: data.description || "",
         productType: data.productType || "",
+        productVisibility: data.productVisibility || "",
         createdAt: new Date().toISOString(), // Add current date and time
       };
 
@@ -404,7 +405,7 @@ const AddProduct = () => {
         </div>
 
         {/* Images file here */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 mt-5">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 mb-5">
           {[...Array(8)].map((_, index) => (
             <div key={index} className="w-full">
               <label className="block text-sm font-bold mb-2" htmlFor={`image${index + 1}`}>
