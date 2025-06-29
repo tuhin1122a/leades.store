@@ -406,7 +406,7 @@ const AddProduct = () => {
 
         {/* Images file here */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 mb-5">
-          {[...Array(8)].map((_, index) => (
+          {[...Array(5)].map((_, index) => (
             <div key={index} className="w-full">
               <label className="block text-sm font-bold mb-2" htmlFor={`image${index + 1}`}>
                 Image {index + 1} (W & H: 1080px)
