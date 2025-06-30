@@ -59,12 +59,6 @@ const Footer = () => {
 
       <div className="w-full lg:w-1/2">
         <h3 className="text-center text-base font-semibold font-primary mb-1">© {year} Ladiess Bag. All rights reserved.</h3>
-        <p className="text-center text-sm font-normal font-primary">
-          Developed by{" "}
-          <Link to="https://aminulislamemon.com/" target="_blank" className="text-blue-400">
-            Aminul Islam
-          </Link>
-        </p>
       </div>
     </div>
   );
